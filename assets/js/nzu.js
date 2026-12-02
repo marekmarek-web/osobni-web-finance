@@ -125,7 +125,7 @@
     });
     // návrh celkové renovace v kroku 2
     const nv = $('[data-navrh]', calc); if (nv) nv.hidden = !(dum && o.navrhKomplexni);
-    const b25 = $('[data-25-box]', calc); if (b25) b25.hidden = !(dum && S.komplexni);
+    
     // výsledek
     const res = $('[data-res]', calc); res.classList.toggle('dim', o.podMinimem);
     setT('[data-o="uver"]', C.kc(o.uver));
@@ -259,7 +259,7 @@
       /* rozsah, 25 let, památka, cena */
       $$('[data-rozsah] button', calc).forEach((b) => b.addEventListener('click', () => setRozsah(b.dataset.v === 'ano')));
       $('[data-navrh-go]', calc).addEventListener('click', () => setRozsah(true));
-      $('[data-25]', calc).addEventListener('change', (e) => { S.n25 = e.target.checked; if (S.n25 && S.dobaUser == null) S.dobaUser = 25; render(); });
+      
       $('[data-pamatka]', calc).addEventListener('change', (e) => { S.pamatka = e.target.checked; render(); });
       $('[data-cena]', calc).addEventListener('input', (e) => { S.cena = numIn(e.target); render(); });
       $('[data-sazba]', calc).addEventListener('input', (e) => { const v = numIn(e.target); S.sazbaOwn = v > 0 && v < 30 ? v : null; render(); });
