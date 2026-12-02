@@ -278,13 +278,11 @@ Tohle není nová strategie, je to upřesnění podstránky, která je v kap. 2 
 | H1 | Bezúročný úvěr na rekonstrukci: co ověřit před objednáním projektu |
 | Výzva k akci | „Prověřit možnosti financování rekonstrukce" → stávající rezervace a dialog `#kontakt-okno`, žádný druhý formulář |
 
-V předaném návrhu titulku bylo „Marek Příbramský". Tento web se jmenuje **Marek Marek** (ověřeno v hlavičce a patičce stránek), proto je titulek upravený.
-
-**Stránky, které se na dotaz našly** (otevřené při předané rešerši):
+**Stránky, které se na dotaz našly** (2. 12. 2026 jsem je otevřel i sám):
 
 - novazelenausporam.cz/bezurocny-uver: přehled programu, limity a doby zvýhodnění.
 - novazelenausporam.cz/caste-dotazy/bezurocny-uver: otázky a odpovědi fondu.
-- kb.cz, podmínky bezúročné půjčky pro rodinné domy: zatím jen úryvek z vyhledávání, neotevřeno. **Neznamená to, že přes KB úvěr sjednáváte.**
+- kb.cz, podmínky bezúročné půjčky pro rodinné domy: produkt Modré pyramidy prodávaný přes KB, s postupem v osmi krocích a reprezentativním příkladem.
 
 **Osnova** (obsah se bere z existujících souborů, nepíše se znovu):
 
@@ -295,16 +293,16 @@ V předaném návrhu titulku bylo „Marek Příbramský". Tento web se jmenuje 
 | c | Renovační pas, nebo energetický průkaz a projekt | 01, A5 a A9 |
 | d | Modelová splátka jistiny, výslovně bez záruky úvěru | 05, kontrolní případy 1, 2, 5, 6 |
 | e | Postup před placením služby | 04, sekce 9 |
-| f | Cena soukromé služby oddělená od nulového RPSN úvěru | 02, kap. 3; **čeká na vaše odpovědi k ceně** |
+| f | Cena soukromé služby oddělená od nulového RPSN úvěru | 02, kap. 3 (záloha 20 000 Kč až po prověrce) |
 | g | Kontrolní seznam a konzultace | 06, e-mail E1 (co si připravit) |
 
 **Čím se má lišit od stránek fondu a banky:** přehled „co řeší fond, co odborník a co banka", srozumitelná cena a podmínky služby, nezávazný modelový příklad. Jestli to nikdo jiný nemá, jsem neověřoval; na stránce to tak netvrdit.
 
 **Otázky na stránku** (odpovědi podle závazných pokynů):
 
-- **Zaručuje schválení od fondu i úvěr?** Ne. Rozhodnutí ministra stanoví nejvyšší možnou částku, o úvěru rozhoduje banka podle vašich příjmů a může půjčit méně nebo vůbec (čl. 2.3 e–g). Banku jde podle webu programu oslovit předem `⚠︎OVĚŘIT`.
+- **Zaručuje schválení od fondu i úvěr?** Ne. Rozhodnutí ministra stanoví nejvyšší možnou částku, o úvěru rozhoduje banka podle vašich příjmů a může půjčit méně nebo vůbec (čl. 2.3 e–g). Banku jde oslovit předem; fond to ve svých odpovědích výslovně doporučuje.
 - **Stačí na okna renovační pas?** U dílčího opatření ano: renovační pas, záznam o návštěvě odborníka na místě a fotografie současného stavu (čl. 4.1). Energetický průkaz a projekt jsou potřeba až u celkové renovace.
 - **Proč na samotnou fotovoltaiku nedostanu 750 tisíc?** 750 000 Kč je strop pro součet všech dílčích opatření na domě. Fotovoltaika má vlastní strop: 25 000 Kč za kWp a 15 000 Kč za kWh baterie, nejvýš 400 000 Kč, a nikdy víc, než kolik skutečně stála (čl. 3.2.3.1, 2.4 h).
-- **Co když mi banka úvěr neschválí?** Bez úvěru není podpora. Rezervované peníze propadají po 12 měsících od rozhodnutí a žádá se znovu (čl. 2.3 n). Co se stane se zaplacenou zálohou za projekt: `{{DOPLNIT PODLE SKUTEČNÝCH OBCHODNÍCH PODMÍNEK PARTNERA, NEVYMÝŠLET}}`.
+- **Co když mi banka úvěr neschválí?** Bez úvěru není podpora. Rezervované peníze propadají po 12 měsících od rozhodnutí a žádá se znovu (čl. 2.3 n). Zálohu za projekt platíte až po prověrce bonity. Co se zálohou, když banka přesto zamítne: `⚠︎ potvrdit u partnera`.
 
 **Vztah k pilíři:** pilíř cílí na název programu a kalkulačku, tato stránka na slovo „podmínky". Vzájemně se odkazují, každá má vlastní kanonickou adresu. Jestli má podstránka vůbec vzniknout, nebo stačí posílit sekce 5 a 9 pilíře, rozhodněte až podle dat ze Search Console (kap. 10.1).

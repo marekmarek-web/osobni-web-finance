@@ -106,6 +106,7 @@ cistaZatez     = celkemMesicne − usporaEnergii
 - Když je to dílčí a strop je nad 750 000: nabídnout přepnutí na celkovou renovaci.
 - Baterie menší než výkon panelů: vstup se sám dorovná a ukáže se „Baterie je povinná, nejméně tolik kWh, kolik je kWp."
 - Zdroj tepla „plynový kotel" v nabídce je, ale se stropem 0 a větou „Na plynový kotel program nepůjčuje."
+- U karet zateplení přepínač „Udělám svépomocí": strop zůstává, ale ukáže se „Úvěr pokryje jen materiál na fakturu, ne vaši práci." (Fond svépomoc u zateplení připouští, vlastní práce ale není uznatelný výdaj, čl. 7.1 h.)
 
 **Odhad ploch z velikosti domu** (jen orientační, vždy s upozorněním):
 
@@ -174,6 +175,10 @@ Vždy s dovětkem: „Je to hrubé vodítko, ne posouzení banky."
 **Pod výsledkem věta, která hlídá očekávání:**
 
 > Výpočet je orientační. Skutečný strop určí podklady od odborníka a rozhodnutí fondu, úvěr schvaluje banka podle vašich příjmů. Úvěr nikdy nepřekročí skutečnou cenu prací.
+>
+> Úvěr poskytují stavební spořitelny a má dvě fáze (nejdřív meziúvěr se spořením, potom úvěr). Skutečná splátka se proto může o desítky korun lišit.
+
+Podklad k té větě: ČSOB Stavební spořitelna uvádí u 2 000 000 Kč na 15 let splátku 11 200 Kč (prosté dělení dává 11 111 Kč), Modrá pyramida u 1 000 000 Kč na 15 let 5 556 Kč (shoda). Kalkulačka počítá prostým dělením a rozdíl přiznává větou výše.
 
 ## 5. Akce pod výsledkem
 
@@ -240,4 +245,6 @@ Díky tomu víte před hovorem, o čem mluvit.
 - Neslibuje schválení ani konkrétní banku.
 - Nepočítá úsporu energií sama od sebe.
 - Neukazuje památkové sazby (5 000 / 18 000 Kč/m²). Kdo má památkově chráněný dům, dostane větu „Pro památkově chráněné domy platí jiné stropy, zavolejte."
+- Nehlídá minimum jednotlivých spořitelen. Program půjčuje od 100 000 Kč, ČSOB Stavební spořitelna až od 150 000 Kč. U částek 100 000 až 149 999 Kč ukázat poznámku „Ne každá spořitelna půjčuje takhle malou částku."
+- Volbu 25 let nabízet s výhradou: na stránkách spořitelen je k 2. 12. 2026 nejdéle 15 let. U volby 25 let proto vždy věta „Tuhle variantu musím u spořitelny ověřit."
 - Neřeší 4. příjmový decil výpočtem. U volby 25 let je jen zaškrtnutí a věta „Platí pro domácnosti s nižším příjmem a se zástavou domu. Ověřím, jestli se to týká vás."

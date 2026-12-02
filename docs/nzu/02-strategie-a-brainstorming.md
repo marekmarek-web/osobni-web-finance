@@ -27,26 +27,39 @@ Tři oddělené role, ať je klientovi jasné, komu za co platí:
 | 3. Úvěr | **Vy** | po Rozhodnutí ministra vyřídíte úvěr v bance, případně dofinancování | 0 Kč (platí vás banka provizí) |
 | 4. Realizace | dodavatelé | stavba, montáž, technický dozor | podle rozpočtu, z úvěru |
 
-### Co k té dvacítce potřebuji vědět (bez toho nejde cenu napsat na web)
+### Jak je to se zálohou (podle vašeho upřesnění z 2. 12. 2026)
 
-1. Je 20 000 Kč **celá cena**, nebo jen záloha a něco se doplácí? Kolik a kdy?
-2. Co přesně je v ceně: renovační pas, PENB, projektová dokumentace, podání žádosti, technický dozor, doložení realizace?
-3. **Co když banka úvěr neschválí?** Vrací se záloha, nebo ne? Proto je důležité pořadí „nejdřív bonita, pak podpis". Pokud zálohu firma nevrací, musí to být na webu řečeno.
-4. Kdo fakturuje (jméno firmy, IČO)? Smí být na webu jmenovaná? Má reference?
-5. Jste za doporučení odměňovaný? Pokud ano, patří to do věty „jak jsem placený", kterou už na webu máte.
-6. Podle pokynů (čl. 7.1 g–h) jde odborný posudek a technický dozor zaplatit z úvěru, ale **poplatek za podání a administraci žádosti ne**. Jak to partner rozděluje na faktuře?
+- **20 000 Kč je záloha**, ne celá cena. Platí se při podpisu smlouvy o spolupráci s projekční firmou.
+- **Pořadí je pevné: nejdřív prověrka, jestli úvěr dostane, potom zbytek.** Tohle je hlavní prodejní věta celé kampaně.
+- **Partnerská firma se na webu ani v e-mailech nejmenuje.** Všude je „partnerská projekční firma".
+
+Dvě věci, které se vás klienti zeptají a je dobré na ně mít odpověď, i když na webu být nemusí:
+
+1. Kolik se doplácí po záloze (aspoň rozmezí podle rozsahu).
+2. Co se stane se zálohou, když banka po kladné prověrce úvěr přesto zamítne.
+
+Pro fakturaci stojí za to vědět: podle pokynů (čl. 7.1 g–h) jde odborný posudek a technický dozor zaplatit z úvěru, poplatek za podání a administraci žádosti ne.
+
+### Kdo úvěr poskytuje (ověřeno 2. 12. 2026 na webu programu)
+
+Jen čtyři stavební spořitelny: **Buřinka, ČSOB Stavební spořitelna, Modrá pyramida (prodává i KB) a Raiffeisen stavební spořitelna.** MONETA ani Air Bank mezi nimi nejsou, takže vás nic neomezuje.
+
+- Raiffeisen stavební spořitelna má na webu, že poskytování úvěru je zatím „ve fázi příprav".
+- ČSOB Stavební spořitelna půjčuje až od 150 000 Kč (program od 100 000 Kč).
+- Všechno jsou úvěry ze stavebního spoření: k úvěru patří smlouva o stavebním spoření a první fáze bývá meziúvěr. Splátka se proto může o desítky korun lišit od prostého „částka děleno počtem měsíců" (ČSOB uvádí u 2 000 000 Kč na 15 let 11 200 Kč).
+- Tři ze čtyř výslovně uvádějí **bez zástavy nemovitosti** a **bez vlastních úspor**. To jsou dvě silné věty do telefonu.
+- 25letou variantu na stránkách spořitelen nevidím (ČSOB a Raiffeisen uvádějí nejdéle 15 let). Než ji někomu slíbíte, ověřte ji.
 
 ### „Nejnižší cena na trhu" raději takhle
 
 Rešerše nenašla jediný veřejný ceník na „vyřízení úvěru NZÚ", se kterým by se to dalo poctivě srovnat (našly se jen dílčí ceny: renovační pas 3 000–10 000 Kč, PENB kolem 5 000–6 000 Kč, poradenství ČEZ 12 000 Kč). Tvrzení „nejnižší cena ze všech" tedy **nejde doložit** a u reklamy na finanční službu je to zbytečné riziko (klamavá a srovnávací reklama).
 
-Použitelné formulace, od nejsilnější:
+Použitelné formulace:
 
-- „Jedna cena předem: 20 000 Kč. Nic dalšího za vyřízení neplatíte." *(jen pokud je to pravda)*
 - „Zálohu 20 000 Kč platíte až ve chvíli, kdy víte, že vám banka půjčí."
 - „Nižší cenu za kompletní vyřízení jsme na trhu nenašli. Najdete-li ji, ukažte mi nabídku." *(jen s archivem srovnání, který si založíte)*
 
-Druhá věta je prodejně nejsilnější a je obhajitelná.
+První věta je prodejně nejsilnější, je obhajitelná a odpovídá tomu, jak to opravdu děláte.
 
 ## 4. Komu to prodávat
 
@@ -73,10 +86,10 @@ Segment A je nejrychlejší peníze (kontakty máte). B, C a D jsou objem ze SEO
 | „Nechci se zadlužit." | „Splátka je menší o to, co ušetříte na energiích. Spočítáme, kolik vám reálně ubyde z rozpočtu. Když to nevyjde, řeknu vám, ať to neděláte." |
 | „Už jsem jednou zaplatil a nic z toho nebylo." | „Proto u mě nejdřív zjistíte, jestli vám banka půjčí, a teprve potom se něco platí. Prověrka je zdarma." |
 | „Vyřídím si to sám." | „Můžete, žádost si každý může podat sám. Potřebujete k ní energetického specialistu a projekt, to sami neuděláte. A bance je jedno, kdo žádost podal, bonitu posoudí stejně." |
-| „Proč 20 000 Kč, když je to bez úroku?" | „Úvěr je bez úroku. Dvacet tisíc je za práci projektanta a specialisty, bez jejichž podkladů stát žádost nepřijme." |
+| „Proč 20 000 Kč, když je to bez úroku?" | „Úvěr je bez úroku. Dvacet tisíc je záloha na práci projektanta a specialisty, bez jejichž podkladů stát žádost nepřijme. A platíte ji až potom, co víte, že úvěr dostanete." |
 | „Mám hypotéku." | „Nevadí, zástava kvůli hypotéce je v pravidlech výslovně povolená. Jen musíme spočítat, jestli unesete obě splátky." |
 | „Dům je napsaný na firmu / na mámu." | Na firmu nejde. Na mámu jde, žádá máma jako vlastník; u úvěru do 15 let stačí, že v domě bydlí příbuzný v přímé linii. |
-| „Udělám si to svépomocí." | „Svépomoc program neuzná, potřebuje faktury. Můžete ale svépomocí dělat věci, které do úvěru nedáváme." |
+| „Udělám si to svépomocí." | „Zateplení svépomocí jde, fond to připouští. Úvěr pak pokryje materiál na fakturu, vaši práci ne. Čerpadlo a fotovoltaiku musí montovat firma s oprávněním." |
 
 ## 6. Trychtýř
 
@@ -184,7 +197,7 @@ Formát: 20–40 sekund, vy do kamery, jedno číslo na obrazovce, na konci „k
 9. „Koupili jste starý dům na hypotéku a nezbylo na okna? Řešení existuje."
 10. „Pět let nesmíte dům prodat. Co se stane, když ano?"
 11. „Proč vám banka může říct ne, i když stát řekl ano."
-12. „Svépomocí? Program to neuzná. Co s tím."
+12. „Zateplení svépomocí? Jde to. Úvěr ale pokryje jen materiál."
 13. „Kotel na plyn si za to nekoupíte. Co ano."
 14. „Kolik reálně ušetříte na topení po zateplení?" (jeden skutečný klient, až bude)
 15. Série „Otázka z kalkulačky": každý týden jedna skutečná otázka od lidí.

@@ -28,14 +28,12 @@ Kancelář: Jana z Dražic 99, Roudnice nad Labem
 
 Vázaný zástupce samostatného zprostředkovatele BEplan finanční plánování s.r.o.,
 IČO 05779944, podle zákona č. 257/2016 Sb., o spotřebitelském úvěru.
-Úvěr poskytuje banka nebo stavební spořitelna, na jeho poskytnutí není právní nárok.
+Úvěr poskytuje stavební spořitelna, na jeho poskytnutí není právní nárok.
 
 Píšu vám, protože {{duvod}}. Nechcete další zprávy? Odpovězte „nepsat" nebo klikněte: {{odhlasit}}
 ```
 
 `{{duvod}}` u sady A: „jste se dříve zajímal(a) o dotaci na opravu domu"; u B: „jsme spolu mluvili po telefonu"; u C: „jste si nechal(a) poslat výpočet z kalkulačky".
-
-**Před rozesláním sady A si ověřte právní základ.** Obchodní sdělení e-mailem smíte posílat tomu, kdo dal souhlas, nebo vlastnímu zákazníkovi k podobné službě (zákon 480/2004 Sb., § 7). U kontaktů, které se jen jednou ptaly a souhlas nedaly, je bezpečnější **nejdřív zavolat** a e-mail poslat až na požádání (sada B). Nechte si to potvrdit u compliance BEplanu.
 
 **Reprezentativní příklad:** e-maily s konkrétní splátkou jsou reklama na úvěr. Do patičky sad A, B a C proto přidejte řádek „Reprezentativní příklad: {{odkaz}}#zdroje", nebo příklad vložte celý (znění v souboru 04, sekce 16).
 
@@ -187,12 +185,12 @@ před rokem 2013 a bydlíte v něm vy nebo vaši rodiče či děti.
 
 NA CO SI DÁT POZOR
 Banka si vás prověří jako u každého úvěru. Pět let po dokončení
-nesmíte dům prodat. Práce musí být na fakturu, svépomoc se nepočítá.
+nesmíte dům prodat. Úvěr kryje jen to, co je na faktuře.
 
 JAK TO PROBÍHÁ
 1. Zdarma ověřím, jestli vám banka půjčí a kolik.
 2. Partnerská firma připraví projekt a podá žádost
-   (záloha 20 000 Kč při podpisu smlouvy). {{DOPLNIT CO JE V CENĚ}}
+   (záloha 20 000 Kč při podpisu smlouvy, až po mém ověření).
 3. Stát žádost schválí, já vyřídím úvěr.
 4. Opravujete. Na dokončení jsou 3 roky.
 
@@ -320,8 +318,8 @@ Dobrý den,
 lidé se mě ptají, co to celé stojí. Takhle:
 
 Ověření, jestli vám banka půjčí:   zdarma, dělám já
-Projekt, podklady a žádost:        záloha 20 000 Kč, partnerská firma
-                                   {{DOPLNIT CO JE V CENĚ}}
+Projekt, podklady a žádost:        záloha 20 000 Kč, partnerská
+                                   projekční firma
 Vyřízení úvěru:                    zdarma, platí mě banka
 Stavba a montáž:                   podle rozpočtu, z úvěru
 
@@ -452,7 +450,8 @@ kolem {{uver}} Kč měla schválit. Definitivně rozhodne až po
 podání žádosti.
 
 Co bude dál:
-1. Předám vás kolegům z {{partner}}. Ozvou se do {{lhuta}}.
+1. Předám vás partnerské projekční firmě. Ozvou se vám během
+   několika dnů.
 2. Přijede odborník, změří dům a připraví podklady.
 3. Podají žádost. Po rozhodnutí fondu vyřídím úvěr.
 

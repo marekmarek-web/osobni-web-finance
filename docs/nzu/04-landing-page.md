@@ -142,7 +142,7 @@ Chování, vzorce a všechny texty uvnitř kalkulačky jsou v souboru `05-kalkul
 
 **Věta, která lidem ušetří zklamání (`.tile.white`):**
 
-> **Na co si bez úroku nepůjčíte:** plynový kotel, novou koupelnu, kuchyň, elektroinstalaci, podlahy v pokojích, práci svépomocí a garážová vrata. Tyhle věci se dají zaplatit [běžným úvěrem](#dofinancovani), který vyřídím zároveň.
+> **Na co si bez úroku nepůjčíte:** plynový kotel, novou koupelnu, kuchyň, elektroinstalaci, podlahy v pokojích, vlastní práci při svépomoci a garážová vrata. Tyhle věci se dají zaplatit [běžným úvěrem](#dofinancovani), který vyřídím zároveň.
 
 ---
 
@@ -166,7 +166,7 @@ Chování, vzorce a všechny texty uvnitř kalkulačky jsou v souboru `05-kalkul
 - Chcete dům opravit a hned prodat. Pět let po dokončení ho prodat ani darovat nesmíte.
 - Dům vlastní nebo spoluvlastní s.r.o. či jiná firma.
 - Jde o novostavbu nebo o byt v paneláku (pro bytové domy je jiný program).
-- Chcete všechno udělat svépomocí.
+- Chcete si svépomocí dát i tepelné čerpadlo nebo fotovoltaiku. Ty musí montovat firma s oprávněním. Zateplení svépomocí jde, úvěr pak ale pokryje jen materiál.
 - Na tutéž věc už jste dotaci jednou dostali (třeba na fotovoltaiku nebo kotel).
 - Máte dluhy po splatnosti u finančního úřadu nebo sociálky.
 - Splátku byste nezvládli ani s tím, co ušetříte na energiích. To spolu spočítáme a řeknu vám to na rovinu.
@@ -175,7 +175,7 @@ Chování, vzorce a všechny texty uvnitř kalkulačky jsou v souboru `05-kalkul
 
 **Zvláštní případy (tři malé karty):**
 
-- **Důchodci a nízký příjem.** Banka úvěr na 15 let osmdesátiletému nedá. Řešení bývá spolužadatel z rodiny, nebo přímá dotace NZÚ Light pro nízkopříjmové domácnosti `⚠︎OVĚŘIT`. Řeknu vám, co z toho je váš případ.
+- **Důchodci a nízký příjem.** Banka úvěr na 15 let osmdesátiletému nedá. Řešení bývá spolužadatel z rodiny, nebo přímá dotace NZÚ Light až 400 000 Kč pro zranitelné domácnosti (dávky, velmi nízký příjem, starobní nebo invalidní důchod s nízkým příjmem a nezateplený dům). Řeknu vám, co z toho je váš případ.
 - **Dům po rodičích nebo prarodičích.** Vlastníkem jste vy, bydlí tam někdo z rodiny v přímé linii? U úvěru do 15 let to stačí.
 - **Chata nebo chalupa.** Jde, pokud v ní bydlíte, má číslo popisné nebo evidenční a přihlásíte si tam trvalý pobyt.
 
@@ -198,7 +198,7 @@ Počítá se od dokončení opravy. Kdybyste to udělali, zvýhodnění končí 
 **3. Strop nepokryje všechno.**
 Úvěr se počítá z metrů a kusů. Skutečná cena rekonstrukce bývá vyšší a část věcí program neuzná vůbec. Rozdíl zaplatíte ze svého, nebo ho [dofinancujeme běžným úvěrem](#dofinancovani).
 
-**A ještě drobnosti:** práce musí být na fakturu na vaše jméno, u celkové renovace musí pryč kotel na uhlí a po dokončení může přijet kontrola.
+**A ještě drobnosti:** materiál i práce firem musí být na fakturu na vaše jméno, u celkové renovace musí pryč kotel na uhlí a po dokončení může přijet kontrola.
 
 ---
 
@@ -281,10 +281,21 @@ Projdeme příjmy, splátky a dům. Řeknu vám, jestli úvěr reálně dostanet
 
 **2. Projekt a žádost · partnerská firma**
 Odborník přijede, zpracuje podklady (renovační pas, nebo energetický průkaz a projekt) a podá za vás žádost do systému Státního fondu životního prostředí.
-**Cena: {{CO PŘESNĚ}} za zálohu 20 000 Kč při podpisu smlouvy o spolupráci.** {{CO SE DOPLÁCÍ / CO KDYŽ BANKA NESCHVÁLÍ}}
+**Záloha 20 000 Kč při podpisu smlouvy o spolupráci.** Platíte ji až po prověrce, tedy ve chvíli, kdy víte, že úvěr reálně dostanete. Konečná cena podkladů záleží na rozsahu opravy a dozvíte se ji před podpisem. `⚠︎ potvrdit u partnera: výše doplatku`
 
 **3. Rozhodnutí · stát**
 Fond žádost zkontroluje a ministr vydá rozhodnutí, ve kterém je váš strop úvěru.
+
+**Kdo úvěr poskytuje** (tabulka pod krokem 4, stav k 2. 12. 2026 podle webu programu a webů spořitelen):
+
+| Poskytovatel | Kolik | Na jak dlouho | Zástava domu | Poznámka |
+|---|---|---|---|---|
+| Buřinka (Stavební spořitelna České spořitelny) | až 2 000 000 Kč | uvádí kalkulačka na jejím webu | ne | bez vlastních úspor, sjednání i online |
+| ČSOB Stavební spořitelna | 150 000 až 2 000 000 Kč | 10 až 15 let | neuvádí | nejprve meziúvěr se spořením, potom úvěr |
+| Modrá pyramida (prodává i KB) | 100 000 až 2 000 000 Kč | do 15 let | ne | čerpání naráz i postupně, až 100 % ceny |
+| Raiffeisen stavební spořitelna | až 2 000 000 Kč | 10 nebo 15 let | ne | zálohové čerpání; **úvěr zatím „ve fázi příprav"** |
+
+Na stránce stačí jedna věta: „Úvěr poskytují čtyři stavební spořitelny. Vyberu tu, kde vám to vyjde nejlépe." Tabulka je pro vás a pro podstránku s podmínkami; loga spořitelen nepoužívat.
 
 **4. Úvěr · já a banka**
 S rozhodnutím vyřídím úvěr v bance. Na podpis smlouvy je 12 měsíců. Pokud úvěr nepokryje všechno, vyřídím zároveň dofinancování.
@@ -309,7 +320,7 @@ Věta pod tím: **Ano od fondu neznamená ano od banky.** Proto začínáme bode
 | | Kdo | Platíte |
 |---|---|---|
 | Bonita a úvěr | Marek Marek | nic, odměnu mi platí banka |
-| Projekt, podklady, žádost | {{NÁZEV PARTNERA}} | 20 000 Kč záloha {{…}} |
+| Projekt, podklady, žádost | partnerská projekční firma | záloha 20 000 Kč až po prověrce, zbytek podle rozsahu |
 | Stavba a montáž | firmy, které si vyberete | podle rozpočtu, z úvěru |
 
 **Věta pod tím:** Žádost si můžete podat i sami, není to tajná věda. Potřebujete k ní ale energetického specialistu a projektanta, ty si budete muset najít a zaplatit tak jako tak.
@@ -322,16 +333,17 @@ Věta pod tím: **Ano od fondu neznamená ano od banky.** Proto začínáme bode
 
 **H2:** Čekali jste na Oprav dům po babičce?
 
-Program přestal přijímat žádosti 10. listopadu 2025 `⚠︎OVĚŘIT`. Dotaci až milion korun předem už nedostanete. Místo ní je úvěr až dva miliony, ze kterého úroky platí stát.
+Program byl ukončen 10. listopadu 2025. Dotaci až milion korun už nedostanete. Místo ní je úvěr až dva miliony, ze kterého úroky platí stát.
 
 | | Oprav dům po babičce (2023–2025) | Nová zelená úsporám (od 2026) |
 |---|---|---|
 | Co jste dostali | dotaci, kterou jste nevraceli | úvěr bez úroku, který vracíte celý |
-| Kolik | až 1 000 000 Kč `⚠︎OVĚŘIT` | až 2 000 000 Kč |
-| Peníze předem | ano, záloha `⚠︎OVĚŘIT` | ano, úvěr čerpáte podle podmínek banky `⚠︎OVĚŘIT` |
+| Kolik | až 1 000 000 Kč na zateplení + bonusy (na děti, za kombinaci opatření) | až 2 000 000 Kč |
+| Peníze předem | ano, dotace šla čerpat zálohově | ano, úvěr jde čerpat postupně nebo zálohově (podle spořitelny) |
 | Rozsah | jen celková renovace | celková renovace i jednotlivé věci |
 | Rozhoduje | fond | fond a banka (bonita) |
-| Jak dlouho nesmíte prodat | 10 let `⚠︎OVĚŘIT` | 5 let |
+| Další nemovitost | domácnost směla mít nejvýš jednu další k bydlení | bez omezení u úvěrů do 15 let |
+| Jak dlouho nesmíte prodat | 5 let | 5 let |
 | Stav | ukončeno | běží |
 
 **Co to znamená v korunách:** na dům z příkladu A byste dřív dostali až milion a zbytek si půjčili za běžný úrok. Dnes si půjčíte 1 956 000 Kč, vrátíte 1 956 000 Kč a stát za vás na úrocích zaplatí 975 254 Kč. Je to méně výhodné než dotace, ale pořád skoro milion, který nezaplatíte.
@@ -386,7 +398,7 @@ Kolem dotací se roky točí firmy, které berou zálohy a mizí. Několik velk�
 4. **„Volám z Nové zelené úsporám."** Fond lidem sám nevolá a nic neprodává.
 5. **„Zálohu na celou zakázku pošlete předem."** Plaťte po částech podle toho, co je hotové. Poctivá firma s tím problém nemá.
 
-**Jak si ověřit mě:** jsem zapsaný v registru České národní banky jako vázaný zástupce. [Otevřít registr ČNB](https://jerrs.cnb.cz/apljerrsdad/JERRS.WEB07.INTRO_PAGE) `⚠︎OVĚŘIT odkaz`. Recenze najdete na Googlu a Firmy.cz, kancelář v Roudnici nad Labem.
+**Jak si ověřit mě:** jsem zapsaný v registru České národní banky jako vázaný zástupce. [Otevřít registr ČNB](https://jerrs.cnb.cz/apljerrsdad/JERRS.WEB07.INTRO_PAGE?p_lang=cz). Recenze najdete na Googlu a Firmy.cz, kancelář v Roudnici nad Labem.
 
 ---
 
@@ -400,7 +412,7 @@ Kolem dotací se roky točí firmy, které berou zálohy a mizí. Několik velk�
 Ano. Vrátíte přesně tolik, kolik jste si půjčili. Úroky za vás platí bance stát.
 
 **Je to dotace?**
-Ne. Je to úvěr od banky. Podpora státu spočívá v tom, že za vás platí úroky. Přímé dotace zůstaly jen pro domácnosti s nízkým příjmem v programu NZÚ Light `⚠︎OVĚŘIT`.
+Ne. Je to úvěr od banky. Podpora státu spočívá v tom, že za vás platí úroky. Přímé dotace (až 400 000 Kč) zůstaly jen pro zranitelné domácnosti v programu NZÚ Light.
 
 **Co je úrok?**
 Cena za půjčení peněz. Banka vám půjčí milion a chce zpátky milion plus něco navíc za to, že vám ho půjčila. To „něco navíc" je úrok. U milionu na 15 let jde zhruba o půl milionu korun.
@@ -412,19 +424,22 @@ Cena za půjčení peněz. Banka vám půjčí milion a chce zpátky milion plus
 Od 100 000 Kč do 2 000 000 Kč na jeden dům. Na jednotlivé věci (okna, čerpadlo, fotovoltaika) nejvýš 750 000 Kč, na celkovou renovaci 2 000 000 Kč. Přesný strop vychází z metrů a opatření a [spočítá ho kalkulačka](#kalkulacka).
 
 **Na jak dlouho?**
-Do 500 000 Kč nejdéle na 10 let, nad 500 000 Kč nejdéle na 15 let. Na 25 let jen u celkové renovace, se zástavou domu a pokud má domácnost nižší příjem.
+Do 500 000 Kč nejdéle na 10 let, nad 500 000 Kč nejdéle na 15 let. Na 25 let jen u celkové renovace, se zástavou domu a pokud má domácnost nižší příjem. Spořitelny zatím na svých stránkách uvádějí nejdéle 15 let, 25letou variantu proto ověřím u konkrétní spořitelny. `⚠︎ ověřit dostupnost 25 let`
 
 **Musím dát dům do zástavy?**
-U úvěru do 15 let to pravidla programu nevyžadují, záleží na bance `⚠︎OVĚŘIT u konkrétní banky`. U úvěru na 25 let je zástava podmínkou.
+U úvěru do 15 let ne. Buřinka, Raiffeisen stavební spořitelna i Modrá pyramida uvádějí úvěr bez zástavy nemovitosti. Počítejte s tím, že k úvěru patří smlouva o stavebním spoření. U úvěru na 25 let je zástava domu podmínkou programu.
 
 **Kdo úvěr poskytuje?**
-Banky a stavební spořitelny, které s programem spolupracují. Vyřizuji úvěr u té, kde vám to vyjde nejlépe.
+Čtyři stavební spořitelny uvedené na webu programu: Buřinka (Česká spořitelna), ČSOB Stavební spořitelna, Modrá pyramida (skupina KB) a Raiffeisen stavební spořitelna. Vyřizuji úvěr u té, kde vám to vyjde nejlépe.
+
+**Musím mít něco našetřeno?**
+Ne. Spořitelny uvádějí, že úvěrem jde pokrýt až celou cenu podporovaných opatření a vlastní úspory nejsou podmínkou. Co program neuzná, platíte ze svého nebo z běžného úvěru.
 
 **Mám hypotéku. Vadí to?**
 Ne. Zástava kvůli hypotéce je v pravidlech výslovně povolená. Banka jen spočítá, jestli unesete obě splátky.
 
 **Co když mi banka úvěr neschválí?**
-Pak úvěr bez úroku nedostanete, i kdyby stát projekt schválil. Proto bonitu ověřuji jako první krok, zdarma, dřív než zaplatíte za projekt. `{{CO SE STANE SE ZÁLOHOU ZA PROJEKT: doplnit podle skutečných obchodních podmínek partnera}}`
+Pak úvěr bez úroku nedostanete, i kdyby stát projekt schválil. Proto bonitu ověřuji jako první krok, zdarma, a zálohu za projekt platíte až po ní. Konečné slovo má ale vždy banka. `⚠︎ potvrdit u partnera: co se zálohou, když banka po kladné prověrce přesto zamítne`
 
 **Můžu dům prodat?**
 Pět let po dokončení opravy ne. Kdybyste ho prodali nebo darovali, zvýhodnění končí a podporu vracíte. Po pěti letech prodat můžete, úvěr ale dál nepoběží bez úroku a poměrnou část podpory vracíte.
@@ -436,7 +451,7 @@ Pět let po dokončení opravy ne. Kdybyste ho prodali nebo darovali, zvýhodně
 Trvalý pobyt musíte mít až od chvíle, kdy doložíte dokončení opravy. Do té doby bydlet jinde můžete.
 
 **Můžu si práce udělat sám?**
-Svépomoc program neuzná. Potřebuje faktury od firmy na vaše jméno a doklad o zaplacení. Sami můžete dělat věci, které do úvěru nedáváte.
+Zateplení ano, fond to výslovně připouští. Úvěr pak ale pokryje jen materiál na fakturu, vaši vlastní práci ne. Tepelné čerpadlo, fotovoltaiku a kotel musí montovat firma s oprávněním.
 
 **Už jsem začal. Jde to zpětně?**
 Ano, uznají se práce provedené a zaplacené nejvýš 12 měsíců před podáním žádosti. Čím dřív žádost podáte, tím víc se uzná.
@@ -457,10 +472,10 @@ Ano. U jednotlivých věcí (okna, čerpadlo, fotovoltaika) stačí renovační 
 Ne. Baterie je povinná a musí mít kapacitu v kWh aspoň takovou, jaký je výkon panelů v kWp.
 
 **Kolik stojí vyřízení?**
-Prověrka u mě je zdarma. Projekt, podklady a podání žádosti dělá partnerská firma za zálohu 20 000 Kč {{DOPLNIT, CO JE V CENĚ}}. Úvěr vyřizuji bez poplatku, platí mě banka.
+Prověrka u mě je zdarma. Projekt, podklady a podání žádosti dělá partnerská projekční firma. Při podpisu smlouvy s ní platíte zálohu 20 000 Kč, a to až po prověrce. Úvěr vyřizuji bez poplatku, platí mě spořitelna.
 
 **Jak dlouho to trvá?**
-Podklady od odborníka obvykle týdny {{DOPLNIT OD PARTNERA}}. Pak rozhoduje fond. Od rozhodnutí máte 12 měsíců na podpis úvěru a 3 roky na dokončení opravy.
+Podklady od odborníka trvají týdny, podle rozsahu opravy. Pak rozhoduje fond. Od rozhodnutí máte 12 měsíců na podpis úvěru a 3 roky na dokončení opravy.
 
 **Do kdy to platí?**
 Opravy musí být dokončené a doložené nejpozději 31. 12. 2031. Žádosti se přijímají, dokud jsou ve výzvě peníze `⚠︎OVĚŘIT termín výzvy`.
@@ -502,9 +517,13 @@ Pravidla programu: Závazné pokyny pro žadatele a příjemce podpory, Nová ze
 
 Srovnávací sazba běžného úvěru se bere z denně aktualizovaného přehledu sazeb na tomto webu.
 
-**Reprezentativní příklad** `⚠︎OVĚŘIT: nahradit přesným zněním banky, přes kterou úvěr sjednáváte, a nechat schválit compliance`
+**Reprezentativní příklad** (převzatý od poskytovatele, stav k 2. 12. 2026). `⚠︎ compliance: na stránce musí být příklad té spořitelny, jejíž úvěr propagujete; příklady se mění, hlídat datum platnosti`
 
-> Celková výše úvěru 1 000 000 Kč, doba trvání 15 let, 180 měsíčních splátek (179 splátek po 5 556 Kč a poslední 5 476 Kč), výpůjční úroková sazba 0 % ročně, RPSN 0 %, celková částka splatná spotřebitelem 1 000 000 Kč. Úroky a náklady úvěru hradí po sjednanou dobu Státní fond životního prostředí ČR v rámci programu Nová zelená úsporám, a to při splnění podmínek programu a úvěrové smlouvy. Při jejich nesplnění může poskytovatel účtovat úrok podle smlouvy. Poskytovatelem úvěru je banka nebo stavební spořitelna zapojená do programu. Na poskytnutí úvěru není právní nárok, poskytovatel posuzuje úvěruschopnost žadatele.
+> **Modrá pyramida stavební spořitelna (skupina KB), platný od 1. 11. 2026.** Výše úvěru na bydlení s požadovaným zřízením zástavního práva k pohledávce na výplatu vkladu ze stavebního spoření je 1 000 000 Kč. Splatnost úvěru je 15 let, pevná roční úroková sazba 0 %, RPSN 0 %. Měsíční splátky 5 556 Kč. Splátky ve fázi překlenovacího úvěru nevedou k okamžitému umořování jistiny. Celková částka splatná spotřebitelem je 1 000 000 Kč, doba trvání smlouvy 180 měsíců. Pro získání úvěru je nezbytné uzavření smlouvy o stavebním spoření. Nebudou-li po celou dobu splněny podmínky programu Nová zelená úsporám nebo bude podpora snížena či ukončena, může být úroková sazba navýšena až na 5,99 % ročně.
+>
+> **ČSOB Stavební spořitelna.** Při průměrném meziúvěru 2 000 000 Kč a roční pevné sazbě 0 % splácíte 0 Kč úroků a dospořujete 11 200 Kč měsíčně po dobu 24 měsíců. Poté je meziúvěr splacen uspořenou částkou a úvěrem v průměrné výši 1 724 600 Kč, který splácíte 156 splátkami po 11 200 Kč při sazbě 0 %. Celkem zaplatíte 2 000 000 Kč, RPSN 0 %. Standardní sazba je 6,0 %; při úplné ztrátě nároku na kompenzaci zaplatíte celkem 2 992 490 Kč, RPSN 6,17 %.
+>
+> Na poskytnutí úvěru není právní nárok, poskytovatel posuzuje úvěruschopnost žadatele.
 
 Výpočty na stránce jsou orientační a nejsou nabídkou úvěru. Tato stránka není oficiálním webem programu Nová zelená úsporám.
 
@@ -527,16 +546,16 @@ Cíl: zachytit lidi, kteří pořád hledají starý název, a vaše telefonní 
 **Tlačítka:** Spočítat, kolik by to bylo dnes → `/nova-zelena-usporam/#kalkulacka` · Zavolat +420 778 511 166
 
 ### Co se stalo
-Program běžel od září 2023 jako součást Nové zelené úsporám. Příjem žádostí se zastavil 10. listopadu 2025 `⚠︎OVĚŘIT`. Od 24. června 2026 platí nová pravidla: pro většinu domácností už ne dotace, ale úvěr, u kterého stát hradí úroky.
+Program běžel od září 2023 jako součást Nové zelené úsporám a byl ukončen 10. listopadu 2025. Od 25. června 2026 se přijímají žádosti podle nových pravidel: pro většinu domácností už ne dotace, ale úvěr, u kterého stát hradí úroky.
 
 ### Tehdy a dnes
 *(tabulka ze sekce 10 pilíře, plus řádky)*
 
 | | Oprav dům po babičce | Dnes |
 |---|---|---|
-| Kdo mohl žádat | majitel jednoho domu k bydlení `⚠︎OVĚŘIT` | vlastník domu, i když má další nemovitost (omezení je jen u 25leté varianty) |
+| Kdo mohl žádat | vlastník domu, domácnost směla mít nejvýš jednu další nemovitost k bydlení | vlastník domu, i když má další nemovitosti (omezení je jen u 25leté varianty) |
 | Musel jsem řešit banku | jen kvůli zbytku | ano, úvěr je celá podpora |
-| Minimální úspora energie | 30 % `⚠︎OVĚŘIT` | 30 % u celkové renovace, u jednotlivých věcí žádná |
+| Bonusy | 50 000 Kč na dítě, bonus za kombinaci opatření, za region | žádné, podpora je v úrocích |
 
 ### Co když jsem o dotaci žádal, nebo se chystal
 - **Žádost jste stihli podat:** řiďte se rozhodnutím, které máte, a stavem v systému fondu. To za vás nikdo zvenku nezmění.
