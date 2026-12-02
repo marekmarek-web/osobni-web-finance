@@ -536,3 +536,6 @@ html.no-js .rise{opacity:1;transform:none}
 .nb-rp summary::after{content:"+";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--sand);font-size:13px;line-height:1}
 .nb-rp[open] summary::after{content:"−"}
 .nb-rp p{margin-top:4px;line-height:1.5}.nb-rp a{color:inherit}
+/* Užší desktop: pět položek menu se musí vejít vedle telefonu a tlačítka. */
+@media (min-width:1021px) and (max-width:1240px){.links{font-size:14px;gap:0}.links>a,.links>.dd>button{padding:0 9px}.nav .tel{display:none}}
+@media (min-width:1021px) and (max-width:1400px){.dd-menu{left:auto;right:0;transform-origin:top right}}

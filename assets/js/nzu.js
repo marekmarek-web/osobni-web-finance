@@ -334,13 +334,23 @@
       f.dataset.counted = '1';
       const email = (f.elements.email && f.elements.email.value) || '', tel = (f.elements.telefon && f.elements.telefon.value) || '';
       if (email || tel) ss.set('mm-nzu-kontakt', { email, telefon: tel });
-      if (f.matches('[data-nzu-mail]')) ev('nzu_email_vypocet', { uver: lastOut ? lastOut.uver : 0 });
+      if (f.matches('[data-nzu-mail]')) {
+        ev('nzu_email_vypocet', { uver: lastOut ? lastOut.uver : 0 });
+        // E-mail s výpočtem návštěvníkovi. Poptávka už odešla do Aidvisory; když tohle selže, nic se neztratí.
+        if (LIVE && email && lastOut && !lastOut.podMinimem) {
+          fetch(MAIL_API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+            email, uver: lastOut.uver, doba: lastOut.doba, sazba: lastOut.sazbaRef, dofin: lastOut.dofinancovani || 0,
+            opatreni: (lastOut.polozky || []).map((x) => x.nazev).join(', '),
+          }) }).catch(() => {});
+        }
+      }
       else ev('nzu_dotaz_odeslan', { segment: (f.elements.segment && f.elements.segment.value) || '' });
     }).observe(f, { attributes: true, attributeFilter: ['class'] });
     f.addEventListener('reset', () => { delete f.dataset.counted; });
   });
 
   const LIVE = /(^|\.)marek-marek\.cz$/.test(location.hostname);
+  const MAIL_API = 'https://osobni-web-finance.vercel.app/api/nzu-vypocet';
   const misto = (el) => { const m = el.closest('[data-misto]'); if (m) return m.dataset.misto; if (el.closest('dialog')) return 'dialog'; if (el.closest('.nav, .mobile-menu')) return 'menu'; if (el.closest('.foot')) return 'paticka'; if (el.closest('.callbar')) return 'lista'; const s = el.closest('section[id]'); return s ? s.id : 'jinde'; };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
