@@ -48,6 +48,7 @@ Modelové výpočty počítají srovnání se sazbou **5,79 % ročně**, což je
 **Tlačítka:**
 - hlavní (`.btn.g`): Spočítat můj dům → `#kalkulacka`
 - vedlejší (`.btn.line`): Ověřit, jestli mi banka půjčí → rezervace s tématem NZÚ
+  - varianta textu na zkoušku: „Prověřit možnosti financování rekonstrukce" (opatrnější, neslibuje rozhodnutí banky; stejný cíl, žádný nový formulář)
 
 **Pravá dlaždice (`.tile.ink`), živý mini výpočet se dvěma posuvníky:**
 
@@ -291,6 +292,18 @@ S rozhodnutím vyřídím úvěr v bance. Na podpis smlouvy je 12 měsíců. Pok
 **5. Oprava · dodavatelé**
 Na dokončení a doložení jsou 3 roky od rozhodnutí. Pak pět let bydlíte, splácíte a dům neprodáváte.
 
+**Blok „Tři různá ano" (tři dlaždice vedle sebe, nad tabulkou):**
+
+Aby úvěr bez úroku dopadl, potřebujete tři souhlasy od tří různých míst. Jedno ano nenahrazuje druhé.
+
+| | Kdo rozhoduje | O čem | Co k tomu potřebuje |
+|---|---|---|---|
+| **1. Program** | Státní fond životního prostředí | jestli dům a opatření splňují pravidla a jaký je strop úvěru | žádost s podklady |
+| **2. Podklady** | energetický specialista, projektant | co přesně se bude dělat a jestli to vyhoví technicky | renovační pas (jednotlivé věci), nebo energetický průkaz a projekt (celý dům) |
+| **3. Banka** | banka nebo stavební spořitelna | jestli vám půjčí a kolik | příjmy, splátky, registry |
+
+Věta pod tím: **Ano od fondu neznamená ano od banky.** Proto začínáme bodem 3, i když formálně přichází na řadu poslední.
+
 **Dlaždice „Kdo za co odpovídá" (`.tile.white`):**
 
 | | Kdo | Platíte |
@@ -411,7 +424,7 @@ Banky a stavební spořitelny, které s programem spolupracují. Vyřizuji úvě
 Ne. Zástava kvůli hypotéce je v pravidlech výslovně povolená. Banka jen spočítá, jestli unesete obě splátky.
 
 **Co když mi banka úvěr neschválí?**
-Pak úvěr bez úroku nedostanete, i kdyby stát projekt schválil. Proto bonitu ověřuji jako první krok, zdarma, dřív než zaplatíte za projekt.
+Pak úvěr bez úroku nedostanete, i kdyby stát projekt schválil. Proto bonitu ověřuji jako první krok, zdarma, dřív než zaplatíte za projekt. `{{CO SE STANE SE ZÁLOHOU ZA PROJEKT: doplnit podle skutečných obchodních podmínek partnera}}`
 
 **Můžu dům prodat?**
 Pět let po dokončení opravy ne. Kdybyste ho prodali nebo darovali, zvýhodnění končí a podporu vracíte. Po pěti letech prodat můžete, úvěr ale dál nepoběží bez úroku a poměrnou část podpory vracíte.
@@ -430,6 +443,15 @@ Ano, uznají se práce provedené a zaplacené nejvýš 12 měsíců před podá
 
 **Koupím si za to plynový kotel?**
 Ne. Podporuje se tepelné čerpadlo, kotel a kamna na dřevo nebo pelety a napojení na teplárnu.
+
+**Zaručuje schválení od fondu i úvěr?**
+Ne. Fond schválí projekt a určí nejvyšší možnou částku. O úvěru rozhoduje banka podle vašich příjmů a může půjčit méně nebo vůbec.
+
+**Stačí na okna renovační pas?**
+Ano. U jednotlivých věcí (okna, čerpadlo, fotovoltaika) stačí renovační pas od odborníka, který se přijede na dům podívat. Energetický průkaz a projekt jsou potřeba až u celkové renovace.
+
+**Proč na samotnou fotovoltaiku nedostanu 750 tisíc?**
+750 000 Kč je strop pro součet všech jednotlivých opatření na domě. Fotovoltaika má vlastní strop 400 000 Kč (25 000 Kč za kWp a 15 000 Kč za kWh baterie) a úvěr nikdy nepřekročí to, co skutečně stála.
 
 **Fotovoltaika bez baterie?**
 Ne. Baterie je povinná a musí mít kapacitu v kWh aspoň takovou, jaký je výkon panelů v kWp.

@@ -99,6 +99,7 @@ usporaEnergii  = (rocniNakladyEnergie × usporaProcent) / 12   // nepovinné
 cistaZatez     = celkemMesicne − usporaEnergii
 ```
 
+- **Hranice 500 000 Kč:** závazné pokyny (čl. 2.3 k) říkají „do 10 let u úvěrů do 500 000 Kč včetně" a „do 15 let u úvěrů nad 500 000 Kč". Přehled na webu programu podle předané rešerše uvádí „od 500 tis. do 2 mil. 15 let", což je u přesně 500 000 Kč nejednoznačné. **Kalkulačka se řídí pokyny: přesně 500 000 Kč = 10 let, 500 001 Kč a víc = 15 let** (kontrolní případy 3 a 4). Kdyby novější verze pokynů hranici změnila, mění se jen konstanta `hranice` a tato poznámka.
 - `sazbaRef` se čte ze stejného místa jako na `/hypotecnikalkulacka/` (`data-ref-uver`, zdroj `scripts/rates/rates-snapshot.json`). Uživatel ji může přepsat („S jakou sazbou srovnat?"). U čísla vždy popisek „srovnání s úvěrem za X % ročně".
 - Když je `uverNZU < 100 000`: hláška „Program půjčuje od 100 000 Kč. Přidejte další opatření, nebo se podívejte na běžný úvěr." Výsledek se neukáže.
 - Když `stropOpatreni > stropProgramu`: řádek „Součet stropů je X Kč, program ale půjčí nejvýš Y Kč."

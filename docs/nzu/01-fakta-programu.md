@@ -171,6 +171,24 @@ Rešeršní agenti se nedostali přímo na české weby (session má zavřenou s
 | ČNB 2T repo | 3,75 % nebo 4,00 % (konflikt) | cnb.cz |
 | ETS2 (emisní povolenky na plyn a uhlí pro domácnosti) | odklad startu na 2028 | ec.europa.eu, mzp.gov.cz |
 
+### B1. Doplněno 2. 12. 2026 z webu programu (předaná rešerše, sám jsem stránky nečetl)
+
+Codex otevřel 2. 12. 2026 dvě stránky fondu: `novazelenausporam.cz/bezurocny-uver` a `novazelenausporam.cz/caste-dotazy/bezurocny-uver`. Co z nich předal a jak to sedí s PDF:
+
+| Bod z webu programu | Závazné pokyny v1.1 | Stav |
+|---|---|---|
+| Dílčí max. 750 000 Kč, komplexní max. 2 000 000 Kč, minimum 100 000 Kč | čl. 2.3 i), j), 2.3.1 | shoda |
+| O úvěru a jeho výši rozhoduje finanční instituce po posouzení úvěruschopnosti; souhlas fondu úvěr nezaručuje | čl. 2.3 e)–g) | shoda |
+| Doba zvýhodnění: do 500 tis. 10 let, „od 500 tis. do 2 mil." 15 let, až 25 let jen zranitelné domácnosti, komplexní renovace, zajištěný úvěr | čl. 2.3 k): do 500 000 Kč **včetně** 10 let, **nad** 500 000 Kč 15 let | shoda, jen web je u přesně 500 000 Kč nejednoznačný. **Platí znění pokynů** (viz 05, kap. 3). |
+| Dílčí opatření: povinný renovační pas; komplexní: PENB a projektová dokumentace | čl. 4.1, 5.3 | shoda |
+| Samostatná fotovoltaika má vlastní strop 400 000 Kč | čl. 3.2.3.1 | shoda |
+| Uznatelnost nákladů nejvýš 12 měsíců zpět | čl. 2.4 b) | shoda |
+| Banku lze předběžně konzultovat ještě před žádostí | v pokynech není | **nové, `⚠︎OVĚŘIT`** na stránce častých dotazů. Podporuje postup „nejdřív bonita". |
+
+Rozpor mezi webem programu a PDF se nenašel. Kdyby se objevil, pro web i kalkulačku platí **aktuálně účinné závazné pokyny**; před spuštěním ověřte na webu programu, že verze 1.1 je pořád poslední.
+
+Bankovní stránka k dalšímu ověření (zatím jen úryvek z vyhledávání): `kb.cz/cs/obcane/pujcky/udrzitelne-bydleni/dotace-na-udrzitelne-bydleni/podminky-bezurocne-pujcky-pro-rodinne-domy`. Nevyplývá z toho, že úvěr sjednáváte přes KB.
+
 V kalkulačce jako srovnávací sazbu **nepoužívat čísla z této tabulky**, ale to, co už web denně aktualizuje ve `scripts/rates/rates-snapshot.json` (dnes `data-ref-uver="4.49"`, `data-ref="5.79"`).
 
 ---

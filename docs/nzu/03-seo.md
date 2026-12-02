@@ -1,6 +1,6 @@
 # 03 · SEO: architektura, klíčová slova, metadata, schéma
 
-**Upozornění k datům:** rešerše neměla přístup k nástrojům na hledanost (Sklik, Marketing Miner, Google Trends) ani k živým výsledkům vyhledávání. Fráze níže jsou buď doložené z titulků a adres existujících článků (**D**), nebo navržené (**N**). Pořadí neznamená hledanost. Před psaním podpůrných článků si hledanost ověřte v Skliku (Návrh klíčových slov, zdarma) a seřaďte podle ní.
+**Upozornění k datům:** rešerše neměla přístup k nástrojům na hledanost (Sklik, Marketing Miner, Google Trends) ani k živým výsledkům vyhledávání. Fráze níže jsou buď doložené z titulků a adres existujících článků (**D**), nebo navržené (**N**). Pořadí neznamená hledanost. Před psaním podpůrných článků si hledanost ověřte v Skliku (Návrh klíčových slov, zdarma) a seřaďte podle ní. Export ze Search Console tohoto webu jsem neměl, žádný rozbor skutečných dotazů tedy neproběhl (postup v kap. 10.1).
 
 ## 1. Co konkurence nedělá (a kde je místo)
 
@@ -21,7 +21,7 @@ Nenašla se žádná nezávislá **kalkulačka, která z m² a opatření spoč�
 /nova-zelena-usporam/okna/
 /nova-zelena-usporam/tepelne-cerpadlo/
 /nova-zelena-usporam/fotovoltaika/
-/nova-zelena-usporam/podminky/        kdo dosáhne a kdo ne (fáze 2)
+/nova-zelena-usporam/podminky/        co ověřit před objednáním projektu (fáze 2, zadání v kap. 11)
 /nova-zelena-usporam/jak-zadat/       postup krok za krokem (fáze 2)
 /uver-na-rekonstrukci/                hypotéka vs. stavební spoření vs. NZÚ (fáze 2)
 /slovnik/                             úrok, RPSN, jistina, bonita, zástava… (fáze 3)
@@ -70,6 +70,7 @@ co je RPSN (D), jak vypočítat úrok z úvěru (D), výpočet splátky úvěru 
 | Okna | Dotace na okna 2026: 12 000 Kč/m² bez úroku | Výměna oken a dveří na úvěr bez úroku z Nové zelené úsporám. Kolik na m², jaká okna projdou a kolik budete splácet. | Nová okna a dveře na úvěr bez úroku. |
 | Tepelné čerpadlo | Dotace na tepelné čerpadlo 2026: až 400 000 Kč | Tepelné čerpadlo na úvěr bez úroku: 200–400 tis. Kč podle typu. Podmínky, co musí pryč a splátka od 1 667 Kč měsíčně. | Tepelné čerpadlo na úvěr, ze kterého úroky platí stát. |
 | Fotovoltaika | Dotace na fotovoltaiku 2026: až 400 000 Kč bez úroku | 25 000 Kč za kWp a 15 000 Kč za kWh baterie, nejvýš 400 tis. Kč. Baterie je povinná. Spočítejte si splátku. | Fotovoltaika s baterií na úvěr bez úroku. |
+| Podmínky (fáze 2) | Bezúročný úvěr NZÚ: podmínky, splátka a postup \| Marek Marek | Kdo na úvěr bez úroku dosáhne, co rozhoduje fond a co banka a co si ověřit dřív, než zaplatíte za projekt. | Bezúročný úvěr na rekonstrukci: co ověřit před objednáním projektu |
 | Úvěr na rekonstrukci | Úvěr na rekonstrukci domu: 3 cesty a kolik stojí | Hypotéka, úvěr ze stavebního spoření a bezúročný úvěr NZÚ vedle sebe. Splátky, zástava a kdy co dává smysl. | Čím zaplatit rekonstrukci: tři cesty a jejich cena. |
 
 „Splátka od 1 667 Kč" u čerpadla = 200 000 Kč na 10 let. Každé takové číslo na stránce potřebuje reprezentativní příklad (viz soubor 04, sekce 13).
@@ -194,9 +195,53 @@ Každý článek odpovídá na jednu otázku a končí odkazem na kalkulačku. O
 
 Články 7, 8 a 10 jsou vaše doména a konkurence je nemá.
 
-## 10. „SEO hacky" z reels: co funguje a co web poškodí
+## 10. Dva reely se SEO postupy: co v nich je a co s tím
 
-**Dva reely, které jste poslal, se mi otevřít nepodařilo** (Instagram je z téhle session nedostupný a vyhledávání jejich obsah nevrátilo). Nevím tedy, co přesně v nich zaznělo, a nebudu to hádat. Pošlete mi text nebo body z nich a posoudím je jednotlivě. Níže je posouzení triků, které se v podobných videích opakují nejčastěji, a co s každým udělat na tomto webu.
+**Odkud to vím:** reely jsem sám neotevřel (Instagram je z této session nedostupný). Jejich obsah a navazující rešerši předal 2. 12. 2026 Codex, který přečetl obraz a popisky v přihlášeném prohlížeči, ne úplný zvuk. Beru to jako popis postupu, ne jako ověřená čísla.
+
+### 10.1 Reel edward.builds: export ze Search Console do AI
+
+**Co v něm je:** vyexportovat ze Search Console přehled výkonu za posledních 12 měsíců, nahrát CSV do AI a najít dotazy, na které se web už zobrazuje, ale nemá k nim odpovídající obsah. Pak k nim udělat rešerši a obsah.
+
+**Verdikt: legitimní a užitečné.** Je to běžný rozbor mezer v obsahu, jen zrychlený. Pracuje s vašimi vlastními daty, ne s odhady.
+
+**Stav: neprovedeno.** Export Search Console pro marek-marek.cz nemám, takže žádný rozbor mezer neproběhl a o žádném dotazu z kap. 3 netvrdím, že vám už přináší zobrazení. Priority v kap. 3 a 9 jsou dál hypotéza.
+
+**Co od vás potřebuji, až to budete chtít udělat:**
+
+1. Search Console → Výkon → Výsledky vyhledávání → posledních 12 měsíců → Exportovat. Potřebuji list **Dotazy** i list **Stránky** ze stejného období.
+2. Seznam stránek, které na webu už jsou (stačí `sitemap.xml`).
+
+**Jak to vyhodnotím:**
+
+| Krok | Co se dělá |
+|---|---|
+| Evidence | u každého dotazu prokliky, zobrazení, CTR, průměrná pozice; zapsat období a rozsah exportu |
+| Značkové dotazy | „marek marek" a podobné oddělit, zkreslují průměry |
+| Párování | ke každému dotazu stránka, která se na něj zobrazuje |
+| Rozhodnutí | dotaz má stránku, ale pozici 8–20 → **upravit existující stránku**; dotaz nemá žádnou vhodnou stránku → **nová stránka**; dotaz mimo vaše služby → nechat být |
+| Výstup | krátký seznam úprav a nových stránek seřazený podle zobrazení |
+
+**Omezení pro téma NZÚ:** stránky o Nové zelené úsporám na webu zatím nejsou, takže export ukáže mezery hlavně u hypoték, důchodu a firem. Pro NZÚ bude mít smysl až několik týdnů po spuštění pilíře. Do té doby platí postup z druhého reelu (kap. 11).
+
+### 10.2 Reel ericosiu: jeden dotaz, přečíst co se na něj zobrazuje, přidat vlastní pohled
+
+**Co v něm je:** autor tvrdí první místo ve vyhledávání 38 minut po zveřejnění článku na LinkedIn. Postup: vybrat jeden konkrétní dotaz, projít stránky, které se na něj už zobrazují, přidat vlastní pohled, napsat článek a ověřit skutečný výsledek.
+
+**Verdikt po částech:**
+
+- **Postup je v pořádku** a je to totéž, co dělá kap. 1 a 11: jeden dotaz, podívat se, co už existuje, a dodat to, co tam chybí.
+- **„První místo za 38 minut" je neověřené tvrzení** a nedá se přenést na váš web ani téma. Nic takového neslibuji a nemělo by to být důvod k rozhodnutí.
+- **LinkedIn místo vlastního webu nedoporučuji jako základ.** Poptávky vznikají v kalkulačce na vašem webu. Článek na LinkedIn může později posloužit jako upoutávka s odkazem, ale i on je reklama na úvěr (reprezentativní příklad, schválení compliance). **Žádný příspěvek teď není schválený ani připravený ke zveřejnění.**
+- **Přepisovat cizí stránky nestačí.** Smysl má jen to, co ostatní nemají: kalkulačka, rozdělení „co řeší fond, co odborník a co banka", jasná cena služby.
+
+### 10.3 Co k tomu říká Google
+
+Podle zásad Googlu k obsahu vytvořenému s pomocí AI (developers.google.com/search/docs/fundamentals/using-gen-ai-content, podle předané rešerše aktualizováno 1. 12. 2026) je AI na rešerši a strukturu v pořádku, pokud se ověří fakta a text čtenáři něco přináší. Hromadně vyráběný obsah bez přidané hodnoty může spadat pod pravidla o spamu.
+
+Pro vás z toho plyne: texty v této složce vznikly s pomocí AI, proto každé `⚠︎OVĚŘIT` projděte a doplňte vlastní zkušenost (skutečné případy, až budou). A psát málo stránek, každou s něčím vlastním.
+
+### 10.4 Další triky, které se v podobných videích opakují (v těchto dvou reelech nejsou)
 
 | Trik | Verdikt | Co s tím u nás |
 |---|---|---|
@@ -220,3 +265,46 @@ Každý článek odpovídá na jednu otázku a končí odkazem na kalkulačku. O
 | Opakování klíčového slova v každé větě | **Nefunguje** už roky. | Psát normálně. |
 
 Obecné pravidlo, podle kterého si každý další „hack" ověříte sám: **kdyby to viděl zákazník nebo kontrolor z ČNB, vadilo by to?** Když ano, je to trik, který dřív nebo později přestane fungovat. Když ne a zároveň to člověku něco usnadní, je to v pořádku.
+
+## 11. Zadání podstránky `/nova-zelena-usporam/podminky/` (postup z druhého reelu na jednom dotazu)
+
+Tohle není nová strategie, je to upřesnění podstránky, která je v kap. 2 vedená jako fáze 2. Rešerši dotazu předal Codex 2. 12. 2026; nejde o měření pozic ani hledanosti.
+
+| | |
+|---|---|
+| Pracovní dotaz | „bezúročný úvěr NZÚ podmínky" (**hypotéza, hledanost nezměřena**) |
+| Co člověk chce | zjistit, jestli dosáhne, kolik mu banka skutečně půjčí a co si připravit, než zaplatí za dokumentaci |
+| `<title>` | Bezúročný úvěr NZÚ: podmínky, splátka a postup \| Marek Marek |
+| H1 | Bezúročný úvěr na rekonstrukci: co ověřit před objednáním projektu |
+| Výzva k akci | „Prověřit možnosti financování rekonstrukce" → stávající rezervace a dialog `#kontakt-okno`, žádný druhý formulář |
+
+V předaném návrhu titulku bylo „Marek Příbramský". Tento web se jmenuje **Marek Marek** (ověřeno v hlavičce a patičce stránek), proto je titulek upravený.
+
+**Stránky, které se na dotaz našly** (otevřené při předané rešerši):
+
+- novazelenausporam.cz/bezurocny-uver: přehled programu, limity a doby zvýhodnění.
+- novazelenausporam.cz/caste-dotazy/bezurocny-uver: otázky a odpovědi fondu.
+- kb.cz, podmínky bezúročné půjčky pro rodinné domy: zatím jen úryvek z vyhledávání, neotevřeno. **Neznamená to, že přes KB úvěr sjednáváte.**
+
+**Osnova** (obsah se bere z existujících souborů, nepíše se znovu):
+
+| Část | Obsah | Odkud |
+|---|---|---|
+| a | Tři oddělené brány: podmínky programu / technické podklady / bonita v bance | 04, sekce 9 (blok „Tři různá ano") |
+| b | Dílčí a komplexní renovace, limity | 01, A5 a A6 |
+| c | Renovační pas, nebo energetický průkaz a projekt | 01, A5 a A9 |
+| d | Modelová splátka jistiny, výslovně bez záruky úvěru | 05, kontrolní případy 1, 2, 5, 6 |
+| e | Postup před placením služby | 04, sekce 9 |
+| f | Cena soukromé služby oddělená od nulového RPSN úvěru | 02, kap. 3; **čeká na vaše odpovědi k ceně** |
+| g | Kontrolní seznam a konzultace | 06, e-mail E1 (co si připravit) |
+
+**Čím se má lišit od stránek fondu a banky:** přehled „co řeší fond, co odborník a co banka", srozumitelná cena a podmínky služby, nezávazný modelový příklad. Jestli to nikdo jiný nemá, jsem neověřoval; na stránce to tak netvrdit.
+
+**Otázky na stránku** (odpovědi podle závazných pokynů):
+
+- **Zaručuje schválení od fondu i úvěr?** Ne. Rozhodnutí ministra stanoví nejvyšší možnou částku, o úvěru rozhoduje banka podle vašich příjmů a může půjčit méně nebo vůbec (čl. 2.3 e–g). Banku jde podle webu programu oslovit předem `⚠︎OVĚŘIT`.
+- **Stačí na okna renovační pas?** U dílčího opatření ano: renovační pas, záznam o návštěvě odborníka na místě a fotografie současného stavu (čl. 4.1). Energetický průkaz a projekt jsou potřeba až u celkové renovace.
+- **Proč na samotnou fotovoltaiku nedostanu 750 tisíc?** 750 000 Kč je strop pro součet všech dílčích opatření na domě. Fotovoltaika má vlastní strop: 25 000 Kč za kWp a 15 000 Kč za kWh baterie, nejvýš 400 000 Kč, a nikdy víc, než kolik skutečně stála (čl. 3.2.3.1, 2.4 h).
+- **Co když mi banka úvěr neschválí?** Bez úvěru není podpora. Rezervované peníze propadají po 12 měsících od rozhodnutí a žádá se znovu (čl. 2.3 n). Co se stane se zaplacenou zálohou za projekt: `{{DOPLNIT PODLE SKUTEČNÝCH OBCHODNÍCH PODMÍNEK PARTNERA, NEVYMÝŠLET}}`.
+
+**Vztah k pilíři:** pilíř cílí na název programu a kalkulačku, tato stránka na slovo „podmínky". Vzájemně se odkazují, každá má vlastní kanonickou adresu. Jestli má podstránka vůbec vzniknout, nebo stačí posílit sekce 5 a 9 pilíře, rozhodněte až podle dat ze Search Console (kap. 10.1).

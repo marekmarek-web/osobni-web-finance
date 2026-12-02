@@ -12,6 +12,8 @@ Všechno potřebné je v této složce. Texty ber tak, jak jsou, a měň je jen 
 | 4 | JSON-LD, titulky, popisy, sitemap, interní odkazy | `03-seo.md` |
 | 5 | Pole poptávky, události GA4, e-mail C1 | `07-rezervace-a-poptavky.md`, `06-emaily.md` |
 
+Mimo tuto fázi: podstránka `/nova-zelena-usporam/podminky/` má zadání v `03-seo.md`, kap. 11. Stavět ji až po Markově rozhodnutí.
+
 ## Jak je web postavený (ověřeno v repozitáři)
 
 - Produkční stránky jsou **statické HTML v kořeni** (`/hypotecnikalkulacka/index.html`, `/rezervace/index.html`…), styl `assets/site.css`, skripty `assets/js/*.js`. Hlavička, patička, cookie lišta a dialog `#kontakt-okno` jsou v každé stránce vložené natvrdo: zkopíruj je z `/hypotecnikalkulacka/index.html` a neměň.
