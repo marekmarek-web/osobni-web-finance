@@ -35,16 +35,16 @@ Kompletní podklady pro landing page, kalkulačku, e-maily, telefon a prodej. St
 
 ## Co je rozhodnuto (vaše odpovědi z 2. 12. 2026)
 
-- 20 000 Kč je **záloha**. Nejdřív prověrka, jestli spořitelna úvěr dá, potom se řeší zbytek.
+- 20 000 Kč je **záloha**. Platí se až potom, co klient u vás projde prověrkou u banky.
 - Partnerská firma se nikde nejmenuje, všude je „partnerská projekční firma".
 - Spolupracujete se všemi kromě MONETY a Air Bank, čtyři poskytovatelé NZÚ jsou tedy všichni k dispozici.
 - Souhlasy k e-mailům neřeším.
 
 ## Co zůstává otevřené
 
-1. **Doplatek po záloze** a co se zálohou, když banka po kladné prověrce přesto zamítne. Na webu to být nemusí, klienti se ale zeptají. V textech je to označené `⚠︎ potvrdit u partnera`.
+1. **Doplatek po záloze.** Na webu být nemusí, klienti se ale zeptají.
 2. **25 let.** Žádná spořitelna ji na webu neukazuje. Než ji někomu slíbíte, ověřte ji.
-3. **Do kdy výzva běží a kolik v ní je peněz.** Na webu programu jsem to nenašel, v textech je jen „dokud jsou ve výzvě peníze".
+3. **Konec programu:** pevné datum není známé. Texty říkají „běží, dokud jsou peníze, využijte to co nejdřív" (blok v sekci 9, otázka „Do kdy to platí", závěr stránky).
 4. **„Nejnižší cena."** Nejde doložit; texty používají „zálohu platíte až po prověrce".
 5. **Export ze Search Console** za posledních 12 měsíců (listy Dotazy a Stránky), až budete chtít rozbor skutečných dotazů (soubor 03, kap. 10.1).
 6. **Schválení compliance** u stránky a e-mailů, pokud ho BEplan u propagace úvěrů vyžaduje. Reprezentativní příklady jsou převzaté od Modré pyramidy a ČSOB Stavební spořitelny.

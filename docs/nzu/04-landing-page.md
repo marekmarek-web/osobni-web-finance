@@ -281,7 +281,7 @@ Projdeme příjmy, splátky a dům. Řeknu vám, jestli úvěr reálně dostanet
 
 **2. Projekt a žádost · partnerská firma**
 Odborník přijede, zpracuje podklady (renovační pas, nebo energetický průkaz a projekt) a podá za vás žádost do systému Státního fondu životního prostředí.
-**Záloha 20 000 Kč při podpisu smlouvy o spolupráci.** Platíte ji až po prověrce, tedy ve chvíli, kdy víte, že úvěr reálně dostanete. Konečná cena podkladů záleží na rozsahu opravy a dozvíte se ji před podpisem. `⚠︎ potvrdit u partnera: výše doplatku`
+**Záloha 20 000 Kč při podpisu smlouvy o spolupráci.** Platíte ji až potom, co u mě projdete prověrkou u banky, tedy ve chvíli, kdy víte, že úvěr reálně dostanete. Konečná cena podkladů záleží na rozsahu opravy a dozvíte se ji před podpisem.
 
 **3. Rozhodnutí · stát**
 Fond žádost zkontroluje a ministr vydá rozhodnutí, ve kterém je váš strop úvěru.
@@ -325,7 +325,11 @@ Věta pod tím: **Ano od fondu neznamená ano od banky.** Proto začínáme bode
 
 **Věta pod tím:** Žádost si můžete podat i sami, není to tajná věda. Potřebujete k ní ale energetického specialistu a projektanta, ty si budete muset najít a zaplatit tak jako tak.
 
-**Poznámka k naléhavosti (`.fine`):** Žádosti se vyřizují v pořadí, v jakém přišly, dokud jsou ve výzvě peníze. Práce zaplacené nejvýš 12 měsíců před podáním žádosti se dají uplatnit zpětně.
+**Blok k naléhavosti (`.tile.gold`, jedna věta velkým písmem + dvě malé):**
+
+> **Program nemá pevné datum konce. Běží, dokud jsou v něm peníze, a pak skončí.**
+>
+> Žádosti se vyřizují v pořadí, v jakém přišly. Kdo podá dřív, je na řadě dřív. Práce zaplacené nejvýš 12 měsíců před podáním žádosti se dají uplatnit zpětně, takže odkládání vás může stát peníze.
 
 ---
 
@@ -439,7 +443,7 @@ Ne. Spořitelny uvádějí, že úvěrem jde pokrýt až celou cenu podporovaný
 Ne. Zástava kvůli hypotéce je v pravidlech výslovně povolená. Banka jen spočítá, jestli unesete obě splátky.
 
 **Co když mi banka úvěr neschválí?**
-Pak úvěr bez úroku nedostanete, i kdyby stát projekt schválil. Proto bonitu ověřuji jako první krok, zdarma, a zálohu za projekt platíte až po ní. Konečné slovo má ale vždy banka. `⚠︎ potvrdit u partnera: co se zálohou, když banka po kladné prověrce přesto zamítne`
+Pak úvěr bez úroku nedostanete, i kdyby stát projekt schválil. Proto bonitu u banky ověřuji jako první krok, zdarma. Zálohu za projekt platíte až potom, co prověrkou projdete.
 
 **Můžu dům prodat?**
 Pět let po dokončení opravy ne. Kdybyste ho prodali nebo darovali, zvýhodnění končí a podporu vracíte. Po pěti letech prodat můžete, úvěr ale dál nepoběží bez úroku a poměrnou část podpory vracíte.
@@ -478,7 +482,7 @@ Prověrka u mě je zdarma. Projekt, podklady a podání žádosti dělá partner
 Podklady od odborníka trvají týdny, podle rozsahu opravy. Pak rozhoduje fond. Od rozhodnutí máte 12 měsíců na podpis úvěru a 3 roky na dokončení opravy.
 
 **Do kdy to platí?**
-Opravy musí být dokončené a doložené nejpozději 31. 12. 2031. Žádosti se přijímají, dokud jsou ve výzvě peníze `⚠︎OVĚŘIT termín výzvy`.
+Pevné datum konce program nemá. Běží, dokud jsou v něm peníze, a žádosti se vyřizují v pořadí, v jakém přišly. Čím dřív žádost podáte, tím jistější to máte. Opravy pak musí být dokončené a doložené nejpozději 31. 12. 2031.
 
 **Působíte jen v Roudnici?**
 Ne. Prověrku i úvěr vyřizuji online a po telefonu po celé republice.
@@ -491,7 +495,7 @@ Ne. Prověrku i úvěr vyřizuji online a po telefonu po celé republice.
 
 **H2:** Zjistěte, jestli vám banka půjčí. Zabere to 20 minut.
 
-**Perex:** Zavolám vám, projdeme příjmy a dům a řeknu rovnou ano, ne, nebo za jakých podmínek. Je to zdarma a k ničemu vás to nezavazuje.
+**Perex:** Zavolám vám, projdeme příjmy a dům a řeknu rovnou ano, ne, nebo za jakých podmínek. Je to zdarma a k ničemu vás to nezavazuje. Program běží jen do vyčerpání peněz, proto se vyplatí začít teď.
 
 **Tlačítko 1 (`.btn.g`):** Vybrat 20 minut v kalendáři → Aidvisora, téma NZÚ
 **Tlačítko 2:** Chci krátkou odpověď → stávající dialog `#kontakt-okno` s předvyplněným předmětem „Nová zelená úsporám: úvěr bez úroku"

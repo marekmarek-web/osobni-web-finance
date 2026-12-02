@@ -326,6 +326,9 @@ Stavba a montáž:                   podle rozpočtu, z úvěru
 Pořadí je důležité. Nejdřív víte, že úvěr dostanete, teprve potom
 něco platíte.
 
+Program nemá pevné datum konce. Běží, dokud jsou v něm peníze,
+takže se vyplatí neodkládat.
+
 Váš výpočet si můžete kdykoli upravit: {{odkaz}}#kalkulacka
 
 Marek Marek
