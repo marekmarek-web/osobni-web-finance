@@ -5,7 +5,8 @@
   "scripts": {
     "vercel-build": "node scripts/vercel-build.mjs",
     "sync-public": "node scripts/sync-public-assets.mjs",
-    "build:next": "node scripts/vercel-build.mjs"
+    "build:next": "node scripts/vercel-build.mjs",
+    "test:nzu": "node --test scripts/nzu/nzu-calc.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",
