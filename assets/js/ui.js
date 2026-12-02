@@ -475,6 +475,49 @@
   }
 
   $$('[data-tabs]').forEach(initTabs);
+
+  /* --- Přepínač .seg: ukazatel zvolené možnosti se sune od staré volby k nové. Bez JS zůstává statický styl. --- */
+  const segInd = new WeakMap(), segWired = new WeakSet();
+  const segFit = (seg) => {
+    let ind = segInd.get(seg);
+    const fresh = !ind || ind.parentNode !== seg;
+    if (fresh) {
+      ind = document.createElement('span');
+      ind.className = 'seg-ind';
+      ind.setAttribute('aria-hidden', 'true');
+      seg.prepend(ind);
+      segInd.set(seg, ind);
+      seg.classList.add('has-ind');
+    }
+    const on = seg.querySelector('button[aria-pressed="true"]');
+    const sr = seg.getBoundingClientRect();
+    const br = on && on.getBoundingClientRect();
+    if (!br || !br.width) { ind.classList.remove('on'); return; }
+    ind.style.width = br.width + 'px';
+    ind.style.height = br.height + 'px';
+    ind.style.transform = `translate(${br.left - sr.left}px, ${br.top - sr.top}px)`;
+    ind.style.borderRadius = getComputedStyle(on).borderRadius;
+    ind.classList.add('on');
+    // Animace se zapne až po prvním vykreslení, aby se ukazatel na začátku nesunul z rohu.
+    if (fresh) requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.add('anim')));
+  };
+  const segWire = (seg) => {
+    if (segWired.has(seg)) return;
+    segWired.add(seg);
+    let raf = 0;
+    const update = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; segFit(seg); }); };
+    segFit(seg);
+    new MutationObserver(update).observe(seg, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] });
+    seg.addEventListener('click', update);
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(seg); else window.addEventListener('resize', update);
+  };
+  const segScan = (root) => {
+    if (root.nodeType !== 1) return;
+    if (root.matches('.seg')) segWire(root);
+    root.querySelectorAll('.seg').forEach(segWire);
+  };
+  segScan(document.body);
+  new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach(segScan))).observe(document.body, { childList: true, subtree: true });
   $$('[data-calc=mortgage]').forEach((r) => initMortgage(r, r.dataset.full === '1'));
   $$('[data-calc=invest]').forEach(initInvest);
   $$('[data-calc=pension]').forEach(initPension);

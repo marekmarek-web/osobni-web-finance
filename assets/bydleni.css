@@ -121,7 +121,7 @@ a.by-way:hover{transform:translateY(-3px)}
 .by-kind-txt{margin:10px 0 4px}
 .by-from.bad{color:var(--clay);font-weight:500}
 .by-picked{margin-top:10px;padding:10px 14px;border-radius:var(--r-m);background:var(--gold-soft);font-size:14px;font-weight:600}
-@media (max-width:420px){.seg.by-kinds{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px}.seg.by-kinds button{border-radius:18px}}
+@media (max-width:420px){.seg.by-kinds{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px}.seg.by-kinds button{border-radius:18px}}
 /* Konec fixace */
 .rf-in{display:grid;gap:clamp(22px,3vw,40px)}
 .rf-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end}
@@ -142,6 +142,7 @@ a.by-way:hover{transform:translateY(-3px)}
 .rf-bar em.a{background:rgba(22,24,29,.45)}.rf-bar em.b{background:var(--ink)}
 .rf-out .kpis{margin-top:auto;padding-top:14px;border-top:1px solid rgba(22,24,29,.18)}
 .rf-out .kpis span{color:rgba(22,24,29,.7)}
+.rf-out .rf-big small{color:rgba(22,24,29,.78)}
 .rf-law h3{font-size:clamp(20px,1.8vw,26px);margin-bottom:14px}
 .rf-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:o}
 .rf-opts li{counter-increment:o;display:grid;gap:6px;align-content:start;padding:18px;border-radius:var(--r-m);background:rgba(255,255,255,.06)}

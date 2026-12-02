@@ -47,6 +47,7 @@
 .rl input[type=range]::-moz-range-thumb{background:#fff;border-color:var(--gold)}
 .rl .seg{background:var(--rl-2)}
 .rl .seg button{color:var(--rl-mute)}
+.rl .seg{--seg-on:var(--gold)}
 .rl .seg button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 .rl-stage{display:flex;flex-direction:column;min-width:0;padding:clamp(18px,2.4vw,36px);border-radius:var(--r-l);background:var(--rl-2)}
 .rl .biglab{color:var(--rl-mute)}
@@ -119,4 +120,5 @@
 .rl .by-sec .f output{color:var(--ink)}
 .rl .by-sec .seg{background:#fff}
 .rl .by-sec .seg button{color:var(--ink)}
+.rl .by-sec .seg{--seg-on:var(--ink)}
 .rl .by-sec .seg button[aria-pressed=true]{background:var(--ink);color:#fff}

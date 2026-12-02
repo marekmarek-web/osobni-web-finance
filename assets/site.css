@@ -177,6 +177,14 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .seg button{min-height:40px;padding:3px 8px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:500;color:var(--mute);cursor:pointer;transition:background .2s,color .2s;line-height:1.15}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
 .seg button small{display:block;font-size:11.5px;font-weight:400}
+/* Ukazatel zvolené možnosti: ui.js ho vloží do .seg a posune za vybraným tlačítkem (bez JS platí pravidla výše) */
+.seg.has-ind{position:relative}
+.seg.has-ind button{position:relative;z-index:1}
+.seg.has-ind button[aria-pressed=true]{background:transparent!important}
+.seg-ind{position:absolute;left:0;top:0;width:0;height:0;margin:0;background:var(--seg-on,var(--ink));border-radius:999px;pointer-events:none;z-index:0;opacity:0}
+.seg-ind.on{opacity:1}
+.seg-ind.anim{transition:transform .3s var(--ease),width .3s var(--ease),height .3s var(--ease),border-radius .3s var(--ease),opacity .2s}
+@media (prefers-reduced-motion:reduce){.seg-ind.anim{transition:none}}
 .hint{margin-top:14px;padding:12px 14px;border-radius:var(--r-m);background:#fff;font-size:13.5px;line-height:1.45;color:var(--mute)}
 .warn{margin-top:12px;padding:12px 14px;border-radius:var(--r-m);background:var(--gold-soft);font-size:13.5px;line-height:1.45;font-weight:500}
 .fine{margin-top:14px;font-size:13px;line-height:1.5;color:var(--mute)}
@@ -475,7 +483,7 @@ html.no-js .rise{opacity:1;transform:none}
 .nb-logo{display:grid;place-items:center;width:120px;height:45px}
 .nb-logo img{width:100%;height:100%;object-fit:contain}
 .nb-txt{font:700 10px/1.05 var(--head);text-align:center;padding:2px 4px;color:var(--ink)}
-.nb-go{padding:8px 14px;font-size:13.5px}
+.nb-go{min-height:44px;padding:0 20px;font-size:15px}
 .nb-t .fine{margin-top:16px;padding:14px 16px 14px 18px;background:var(--gold-soft);border-left:4px solid var(--gold-mark);border-radius:var(--r-m);color:var(--ink);font-size:14px;line-height:1.55}.nb-t .fine span{display:block}
 .nb-lease{margin-top:16px;padding:16px;border-radius:14px;background:var(--sand);display:grid;gap:6px;justify-items:start}.nb-lease span{color:var(--mute);font-size:14px}
 @media (max-width:760px){
