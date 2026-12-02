@@ -3,7 +3,7 @@
 <title>Nová zelená úsporám 2026: úvěr bez úroku + kalkulačka | Marek Marek</title><meta name="description" content="Stát platí úroky, vy vracíte jen to, co si půjčíte. Spočítejte si strop úvěru až 2 mil. Kč, měsíční splátku a ověřte, jestli vám banka půjčí."><meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://www.marek-marek.cz/nova-zelena-usporam/"><meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ"><meta property="og:site_name" content="Marek Marek"><meta property="og:title" content="Nová zelená úsporám 2026: úvěr bez úroku + kalkulačka | Marek Marek"><meta property="og:description" content="Stát platí úroky, vy vracíte jen to, co si půjčíte. Spočítejte si strop úvěru až 2 mil. Kč, měsíční splátku a ověřte, jestli vám banka půjčí."><meta property="og:url" content="https://www.marek-marek.cz/nova-zelena-usporam/"><meta property="og:image" content="https://www.marek-marek.cz/assets/photos/kancelar.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/logos/favicon.png"><link rel="apple-touch-icon" href="/assets/logos/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=nzu3"><link rel="stylesheet" href="/assets/bydleni.css?v=nzu3"><link rel="stylesheet" href="/assets/nzu.css?v=nzu3"><script>document.documentElement.classList.remove('no-js')</script>
+<link rel="stylesheet" href="/assets/site.css?v=nzu3"><link rel="stylesheet" href="/assets/bydleni.css?v=nzu3"><link rel="stylesheet" href="/assets/nzu.css?v=nzu4"><script>document.documentElement.classList.remove('no-js')</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -382,91 +382,178 @@
   <div class="sec-head"><div><span class="kicker">Spočítejte si to</span><h2>Kolik si můžete půjčit a kolik budete splácet?</h2></div><p>Zadejte, co chcete na domě udělat. Kalkulačka sečte stropy podle pravidel programu, ukáže splátku a kolik za vás na úrocích zaplatí stát. Bez registrace, počítá se u vás v prohlížeči.</p></div>
   <!-- OVERIT: věta pro návštěvníky bez JavaScriptu doplněna při kódování, v podkladech není -->
   <p class="nzu-nojs warn">Kalkulačka potřebuje zapnutý JavaScript. Níže je výsledek pro 1 000 000 Kč na 15 let. Spočítám vám to i po telefonu: <a href="tel:+420778511166">+420 778 511 166</a>.</p>
-  <div class="calc-grid nzu-grid" data-calc>
-    <div class="tile nzu-ctrl nzu-js">
-      <div class="tabs nzu-mode" role="group" aria-label="Režim kalkulačky" data-mode><button type="button" data-v="rychle" aria-pressed="true">Rychle</button><button type="button" data-v="dum" aria-pressed="false">Podle mého domu</button></div>
-      <div data-pane="rychle">
-        <div class="f"><label for="c-castka">Kolik si chcete půjčit<output data-c-out="castka">1&nbsp;000&nbsp;000&nbsp;Kč</output></label><input id="c-castka" type="range" min="100000" max="2000000" step="10000" value="1000000" data-c-in="castka"><div class="ends"><span>100 tis.</span><span>2 mil.</span></div></div>
+  <div class="nb" data-calc>
+    <!-- 1 · Váš dům -->
+    <div class="tile ob-step ob-s1 nzu-js" data-step="1">
+      <div class="ob-sh"><i>1</i><div><h3>Váš dům</h3><p>Pár klepnutí, nic se nepíše.</p></div></div>
+      <div class="ob-pre"><span class="ob-lab" id="ob-pre-l">Rychlý start: modelové domy</span>
+        <div class="ob-pre-in" role="group" aria-labelledby="ob-pre-l">
+          <button type="button" class="ob-pchip" data-preset="babicka" aria-pressed="false"><b>Dům po babičce</b><span><em class="ob-pre-x">celá renovace · </em>1&nbsp;956&nbsp;000&nbsp;Kč</span></button>
+          <button type="button" class="ob-pchip" data-preset="cerpadlo" aria-pressed="false"><b>Čerpadlo a panely</b><span>670&nbsp;000&nbsp;Kč</span></button>
+          <button type="button" class="ob-pchip" data-preset="okna" aria-pressed="false"><b>Jen okna</b><span>300&nbsp;000&nbsp;Kč</span></button>
+        </div>
+        <p class="ob-pre-note" data-pre-note>Předvyplnil jsem dům po babičce. Změňte, co u vás sedí jinak.</p>
       </div>
-      <div data-pane="dum" hidden>
-        <fieldset class="nzu-step"><legend><i>1</i>Co chcete udělat?</legend>
-          <div class="nzu-cards">
-          <div class="nzu-card" data-card="stena"><label class="nzu-card-h"><input type="checkbox" data-on="stena"><span><b>Zateplení fasády</b><small>3 500 Kč za m²</small></span></label><div class="nzu-card-b" hidden><div class="inp by-num"><label for="nzu-stena">Plocha fasády</label><div class="by-suf"><input id="nzu-stena" inputmode="decimal" autocomplete="off" data-m2="stena" value="150"><span>m²</span></div></div><label class="check"><input type="checkbox" data-svepomoc="stena"><span>Udělám svépomocí</span></label></div></div>
-          <div class="nzu-card" data-card="strecha"><label class="nzu-card-h"><input type="checkbox" data-on="strecha"><span><b>Zateplení střechy</b><small>3 500 Kč za m²</small></span></label><div class="nzu-card-b" hidden><div class="inp by-num"><label for="nzu-strecha">Plocha střechy</label><div class="by-suf"><input id="nzu-strecha" inputmode="decimal" autocomplete="off" data-m2="strecha" value="100"><span>m²</span></div></div><label class="check"><input type="checkbox" data-svepomoc="strecha"><span>Udělám svépomocí</span></label></div></div>
-          <div class="nzu-card" data-card="strop"><label class="nzu-card-h"><input type="checkbox" data-on="strop"><span><b>Zateplení stropu pod půdou</b><small>2 000 Kč za m²</small></span></label><div class="nzu-card-b" hidden><div class="inp by-num"><label for="nzu-strop">Plocha stropu</label><div class="by-suf"><input id="nzu-strop" inputmode="decimal" autocomplete="off" data-m2="strop" value="80"><span>m²</span></div></div><label class="check"><input type="checkbox" data-svepomoc="strop"><span>Udělám svépomocí</span></label></div></div>
-          <div class="nzu-card" data-card="zemina"><label class="nzu-card-h"><input type="checkbox" data-on="zemina"><span><b>Podlaha na terénu</b><small>5 000 Kč za m²</small></span></label><div class="nzu-card-b" hidden><div class="inp by-num"><label for="nzu-zemina">Plocha podlahy</label><div class="by-suf"><input id="nzu-zemina" inputmode="decimal" autocomplete="off" data-m2="zemina" value="70"><span>m²</span></div></div><label class="check"><input type="checkbox" data-svepomoc="zemina"><span>Udělám svépomocí</span></label></div></div>
-          <div class="nzu-card" data-card="okna"><label class="nzu-card-h"><input type="checkbox" data-on="okna"><span><b>Okna a dveře</b><small>12 000 Kč za m²</small></span></label><div class="nzu-card-b" hidden><div class="inp by-num"><label for="nzu-okna">Plocha oken a dveří</label><div class="by-suf"><input id="nzu-okna" inputmode="decimal" autocomplete="off" data-m2="okna" value="25"><span>m²</span></div><em class="nzu-hint">Běžné okno má asi 2 m².</em></div><label class="check"><input type="checkbox" data-okna-ks><span>Zadat počet oken</span></label><div class="inp by-num" data-okna-ks-box hidden><label for="nzu-okna-ks">Počet oken</label><div class="by-suf"><input id="nzu-okna-ks" inputmode="numeric" autocomplete="off" data-okna-ks-in value="12"><span>ks</span></div><em class="nzu-hint">Počítám 2 m² na okno.</em></div></div></div>
-          <div class="nzu-card" data-card="stineni"><label class="nzu-card-h"><input type="checkbox" data-on="stineni"><span><b>Venkovní žaluzie, rolety</b><small>3 000 Kč za m², jen s okny nebo fasádou</small></span></label><div class="nzu-card-b" hidden><div class="inp by-num"><label for="nzu-stineni">Plocha stínění</label><div class="by-suf"><input id="nzu-stineni" inputmode="decimal" autocomplete="off" data-m2="stineni" value="15"><span>m²</span></div></div></div></div>
-          <div class="nzu-card" data-card="zdroj"><label class="nzu-card-h"><input type="checkbox" data-on="zdroj"><span><b>Nové topení</b><small>podle zdroje 100 000 až 400 000 Kč</small></span></label><div class="nzu-card-b" hidden><div class="inp"><label for="nzu-zdroj">Zdroj tepla</label><select id="nzu-zdroj" data-zdroj><option value="tc-vzduch-voda" selected>Tepelné čerpadlo vzduch–voda · 350 000 Kč</option><option value="tc-zeme-voda">Tepelné čerpadlo země–voda, voda–voda, hybridní · 400 000 Kč</option><option value="tc-vzduch-vzduch">Tepelné čerpadlo vzduch–vzduch · 200 000 Kč</option><option value="kotel-bio">Kotel na biomasu · 200 000 Kč</option><option value="kotel-bio-plus">Kotel na biomasu se zásobníkem pelet · 300 000 Kč</option><option value="kamna">Kamna na biomasu · 100 000 Kč</option><option value="kamna-aku">Akumulační kamna · 200 000 Kč</option><option value="czt">Napojení na teplárnu · 100 000 Kč</option><option value="plyn">Plynový kotel · 0 Kč</option></select></div></div></div>
-          <div class="nzu-card" data-card="voda"><label class="nzu-card-h"><input type="checkbox" data-on="voda"><span><b>Ohřev vody</b><small>100 000 Kč</small></span></label></div>
-          <div class="nzu-card" data-card="fve"><label class="nzu-card-h"><input type="checkbox" data-on="fve"><span><b>Fotovoltaika</b><small>25 000 Kč za kWp + 15 000 Kč za kWh, nejvýš 400 000 Kč</small></span></label><div class="nzu-card-b" hidden><div class="f"><label for="nzu-kwp">Výkon panelů<output data-kwpo>5 kWp</output></label><input id="nzu-kwp" type="range" min="3" max="15" step="0.5" value="5" data-kwp><div class="ends"><span>3 kWp</span><span>15 kWp</span></div></div><div class="f"><label for="nzu-kwh">Baterie<output data-kwho>5 kWh</output></label><input id="nzu-kwh" type="range" min="3" max="30" step="0.5" value="5" data-kwh><div class="ends"><span>3 kWh</span><span>30 kWh</span></div></div></div></div>
-          <div class="nzu-card" data-card="vzt"><label class="nzu-card-h"><input type="checkbox" data-on="vzt"><span><b>Větrání s rekuperací</b><small>200 000 Kč</small></span></label></div>
-          <div class="nzu-card" data-card="odpadniVoda"><label class="nzu-card-h"><input type="checkbox" data-on="odpadniVoda"><span><b>Teplo z odpadní vody</b><small>100 000 Kč</small></span></label></div>
-          <div class="nzu-card" data-card="zelenaStrecha"><label class="nzu-card-h"><input type="checkbox" data-on="zelenaStrecha"><span><b>Zelená střecha</b><small>2 000 Kč za m², nejvýš 150 000 Kč</small></span></label><div class="nzu-card-b" hidden><div class="inp by-num"><label for="nzu-zelenaStrecha">Plocha zelené střechy</label><div class="by-suf"><input id="nzu-zelenaStrecha" inputmode="decimal" autocomplete="off" data-m2="zelenaStrecha" value="40"><span>m²</span></div></div></div></div>
-          <div class="nzu-card" data-card="destovka"><label class="nzu-card-h"><input type="checkbox" data-on="destovka"><span><b>Dešťová voda</b><small>100 000 Kč</small></span></label></div>
-          <div class="nzu-card" data-card="sedaVoda"><label class="nzu-card-h"><input type="checkbox" data-on="sedaVoda"><span><b>Šedá voda</b><small>150 000 Kč</small></span></label></div>
+      <div class="ob-hin">
+        <div class="ob-q">
+          <div class="f"><label for="ob-plocha">Obytná plocha<output data-o-plocha>120&nbsp;m²</output></label><input id="ob-plocha" type="range" min="60" max="300" step="5" value="120" data-plocha aria-valuetext="120 m²"><div class="ends"><span>60 m²</span><span>300 m²</span></div></div>
+          <div class="seg" role="group" aria-label="Počet podlaží" data-podlazi><button type="button" data-v="1" aria-pressed="false">Přízemní</button><button type="button" data-v="2" aria-pressed="true">S patrem</button></div>
+          <p class="ob-fine">Z toho odhadnu plochu fasády, oken, stropu a podlahy. Je to odhad, přesně změří odborník.</p>
+        </div>
+        <div class="ob-q">
+          <span class="ob-lab" id="ob-rok-l">Kdy byl dům dokončený?</span>
+          <div class="ob-chips" role="group" aria-labelledby="ob-rok-l" data-rok>
+            <button type="button" class="ob-chip" data-v="do1945" aria-pressed="false">do 1945</button><button type="button" class="ob-chip" data-v="1946-1979" aria-pressed="false">1946–1979</button><button type="button" class="ob-chip" data-v="1980-2012" aria-pressed="false">1980–2012</button><button type="button" class="ob-chip" data-v="2013-2022" aria-pressed="false">2013–2022</button><button type="button" class="ob-chip" data-v="2023+" aria-pressed="false">2023 a novější</button>
           </div>
-          <div class="nzu-odhad"><button class="btn line sm" type="button" data-odhad-btn aria-expanded="false">Odhadnout z velikosti domu</button>
-            <div class="nzu-odhad-b" data-odhad hidden>
-              <div class="nzu-two-in">
-                <div class="inp by-num"><label for="nzu-plocha">Podlahová plocha</label><div class="by-suf"><input id="nzu-plocha" inputmode="numeric" autocomplete="off" data-odhad-plocha value="120"><span>m²</span></div></div>
-                <div class="inp by-num"><label for="nzu-podlazi">Počet podlaží</label><div class="by-suf"><input id="nzu-podlazi" inputmode="numeric" autocomplete="off" data-odhad-podlazi value="2"><span>×</span></div></div>
-              </div>
-              <button class="btn p sm" type="button" data-odhad-go>Doplnit odhad</button>
-              <p class="nzu-note" data-odhad-note hidden>Doplnil jsem hrubý odhad fasády, oken, stropu a podlahy. Přesná čísla změří odborník.</p>
-            </div>
+          <p class="ob-why" data-rok-why hidden></p>
+          <label class="check ob-pam"><input type="checkbox" data-pamatka><span>Dům je památkově chráněný</span></label>
+        </div>
+        <div class="ob-q">
+          <span class="ob-lab" id="ob-top-l">Čím teď topíte?</span>
+          <div class="ob-chips" role="group" aria-labelledby="ob-top-l" data-topeni>
+            <button type="button" class="ob-chip" data-v="uhli" aria-pressed="false">uhlí</button><button type="button" class="ob-chip" data-v="plyn" aria-pressed="false">plyn</button><button type="button" class="ob-chip" data-v="elektrina" aria-pressed="false">elektřina</button><button type="button" class="ob-chip" data-v="drevo" aria-pressed="false">dřevo, pelety</button><button type="button" class="ob-chip" data-v="tc" aria-pressed="false">tepelné čerpadlo</button>
           </div>
-          <label class="check nzu-pam"><input type="checkbox" data-pamatka><span>Dům je památkově chráněný</span></label>
-        </fieldset>
-        <fieldset class="nzu-step"><legend><i>2</i>Jeden dotaz na rozsah</legend>
-          <div class="f" style="margin-top:4px"><div class="lab" id="nzu-rozsah-l">Děláte celkové zateplení domu?</div>
-            <div class="seg" role="group" aria-labelledby="nzu-rozsah-l" data-rozsah><button type="button" data-v="ano" aria-pressed="false">Ano<small>do 2 000 000 Kč</small></button><button type="button" data-v="ne" aria-pressed="true">Ne<small>do 750 000 Kč</small></button></div></div>
-          <p class="warn nzu-navrh" data-navrh hidden>Vypadá to na celkovou renovaci. <button class="nzu-link" type="button" data-navrh-go>Přepnout na celkovou renovaci</button></p>
-        </fieldset>
-        <fieldset class="nzu-step"><legend><i>3</i>Kolik to bude stát doopravdy? <small>nepovinné</small></legend>
-          <div class="inp by-num" style="margin-top:4px"><label for="nzu-cena">Máte nabídku od firmy? Zadejte celkovou cenu.</label><div class="by-suf"><input id="nzu-cena" inputmode="numeric" autocomplete="off" data-cena placeholder="např. 2 376 000"><span>Kč</span></div></div>
-        </fieldset>
+          <p class="ob-why" data-top-why hidden></p>
+        </div>
+        <div class="ob-q">
+          <span class="ob-lab" id="ob-hot-l">Co už máte hotové?</span>
+          <div class="ob-chips ob-done" role="group" aria-labelledby="ob-hot-l" data-hotovo>
+            <button type="button" class="ob-chip" data-v="okna" aria-pressed="false">nová okna</button><button type="button" class="ob-chip" data-v="fasada" aria-pressed="false">zateplená fasáda</button><button type="button" class="ob-chip" data-v="strecha" aria-pressed="false">zateplená střecha nebo strop</button><button type="button" class="ob-chip" data-v="fve" aria-pressed="false">fotovoltaika</button><button type="button" class="ob-chip" data-v="tc" aria-pressed="false">tepelné čerpadlo</button>
+          </div>
+        </div>
       </div>
-      <div class="f"><label for="c-doba">Na jak dlouho<output data-c-out="doba">15 let</output></label><input id="c-doba" type="range" min="3" max="15" step="1" value="15" data-c-in="doba"><div class="ends"><span>3 roky</span><span data-c-out="dobaMax">15 let</span></div></div>
-      <div class="inp by-num"><label for="nzu-sazba">S jakou sazbou srovnat? <small class="by-opt">nepovinné</small></label><div class="by-suf"><input id="nzu-sazba" inputmode="decimal" autocomplete="off" data-sazba placeholder="5,79"><span>%</span></div><em class="nzu-hint" data-sazba-note>Bez vaší sazby srovnávám s referenční sazbou hypotéky <span data-nzu="ref">5,79 %</span> z přehledu sazeb na tomto webu.</em></div>
     </div>
 
-    <div class="nzu-out" data-out>
-      <h3 class="nzu-out-h nzu-js" data-step4 hidden><i>4</i>Výsledek</h3>
-      <div class="nzu-msgs" data-msgs aria-live="polite"></div>
+    <!-- 2 · Poskládejte si opravu -->
+    <div class="tile white ob-step ob-s2 nzu-js" data-step="2">
+      <div class="ob-sh"><i>2</i><div><h3>Poskládejte si opravu</h3><p>Klepněte na část domu nebo vyberte ze seznamu. Částky jsou stropy podle pravidel programu.</p></div></div>
+      <div class="ob-new" data-novy hidden>
+        <p><b>Tenhle program je pro starší domy.</b> <span data-novy-t></span></p>
+        <button class="btn p sm" type="button" data-contact="Nová zelená úsporám: novější dům, jiné možnosti">Probrat jiné možnosti</button>
+      </div>
+      <div class="ob-build">
+        <div class="ob-stage">
+          <div class="ob-house" data-house-b data-pd="2">
+            <svg class="ob-svg" viewBox="-30 70 690 450" aria-hidden="true" focusable="false" data-svg>
+              <defs>
+                <pattern id="ob-soil" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#16181D" stroke-width="1" opacity=".16"/></pattern>
+                <pattern id="ob-done" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#F4F1EA"/><path d="M0 0V7" stroke="#0B7A5B" stroke-width="1.6" opacity=".45"/></pattern>
+              </defs>
+              <rect class="soil" x="-30" y="450" width="690" height="70"/>
+              <g class="deco">
+                <rect class="room up" x="134" y="236" width="332" height="100"/>
+                <rect class="room" x="134" y="344" width="332" height="92"/>
+                <rect class="wall up" x="120" y="236" width="14" height="108"/><rect class="wall up" x="466" y="236" width="14" height="108"/>
+                <rect class="wall" x="120" y="344" width="14" height="106"/><rect class="wall" x="466" y="344" width="14" height="106"/>
+                <rect class="wall up" x="134" y="336" width="332" height="8"/>
+                <path d="M-30 450H106M494 450H660"/>
+                <path class="pipe" d="M72 344V464"/>
+                <path class="pipe thin" d="M520 418H494" stroke-dasharray="5 5"/>
+              </g>
+              <g class="roofg">
+                <path class="pipe" d="M84 232H72V344"/>
+                <rect class="wall" x="246" y="96" width="20" height="32"/>
+                <polygon class="attic" points="104,230 300,104 496,230"/>
+                <rect class="wall" x="120" y="228" width="360" height="8"/>
+                <g class="hp" data-part="strop"><rect class="f" x="134" y="216" width="332" height="12"/></g>
+                <g class="hp" data-part="vzt"><rect class="f" x="236" y="182" width="70" height="28" rx="5"/><circle class="ln" cx="256" cy="196" r="8"/><path class="ln" d="M306 196H332M236 196H214M272 188h24M272 196h24M272 204h24"/></g>
+                <g class="hp" data-part="strecha"><polygon class="f" points="80,230 300,88 520,230 496,230 300,104 104,230"/></g>
+                <g class="hp" data-part="fve"><polygon class="f" points="343,109 473,193 480,183 350,99"/><path class="ln" d="M375 129l7-10M408 151l7-10M441 172l7-10"/></g>
+              </g>
+              <g class="hp" data-part="fve"><rect class="f" x="418" y="392" width="30" height="44" rx="4"/><rect class="f" x="427" y="386" width="12" height="6" rx="1"/><path class="ln" d="M426 406h14M426 416h14M426 426h14"/></g>
+              <g class="hp" data-part="stena"><rect class="f up" x="106" y="236" width="14" height="108"/><rect class="f" x="106" y="344" width="14" height="106"/><rect class="f up" x="480" y="236" width="14" height="108"/><rect class="f" x="480" y="344" width="14" height="106"/></g>
+              <g class="hp" data-part="zemina"><rect class="f" x="134" y="436" width="332" height="14"/></g>
+              <g class="hp" data-part="okna">
+                <rect class="f up" x="160" y="266" width="60" height="52"/><path class="ln up" d="M190 266v52M160 292h60"/>
+                <rect class="f up" x="382" y="266" width="60" height="52"/><path class="ln up" d="M412 266v52M382 292h60"/>
+                <rect class="f" x="160" y="364" width="60" height="52"/><path class="ln" d="M190 364v52M160 390h60"/>
+                <rect class="f" x="292" y="366" width="40" height="70"/><circle class="ln" cx="324" cy="404" r="2.5"/>
+              </g>
+              <g class="hp" data-part="stineni"><rect class="f up" x="156" y="254" width="68" height="9" rx="2"/><rect class="f up" x="378" y="254" width="68" height="9" rx="2"/><rect class="f" x="156" y="352" width="68" height="9" rx="2"/></g>
+              <g class="hp" data-part="voda"><rect class="f" x="236" y="370" width="32" height="66" rx="12"/><path class="ln" d="M244 370v-12M260 370v-12M244 392h16"/></g>
+              <g class="hp" data-part="zdroj"><rect class="f" x="520" y="392" width="76" height="56" rx="5"/><circle class="ln" cx="550" cy="420" r="17"/><path class="ln" d="M550 403v34M533 420h34M578 404v32M586 404v32"/></g>
+              <g class="hp" data-part="destovka"><rect class="f" x="30" y="464" width="84" height="42" rx="9"/><path class="ln" d="M42 488h60" stroke-dasharray="4 5"/></g>
+            </svg>
+            <div class="ob-labels" data-labels></div>
+          </div>
+          <p class="ob-hint" data-hint aria-hidden="true">Klepněte na část domu.</p>
+          <div class="ob-meter" data-meter>
+            <div class="ob-meter-h"><span>Půjčíte si bez úroku</span><b data-meter-v>1&nbsp;956&nbsp;000&nbsp;Kč</b></div>
+            <div class="ob-gauge" role="img" data-gauge aria-label="">
+              <i class="fill" data-g-fill></i><i class="over" data-g-over></i>
+              <span class="mark" style="left:37.5%"></span>
+            </div>
+            <div class="ob-ticks"><span>0</span><span class="t750" style="left:37.5%">750 tis. <small>jen část domu</small></span><span>2 mil. <small>celý dům</small></span></div>
+          </div>
+          <div class="ob-scope" data-scope hidden>
+            <p class="ob-scope-q" data-scope-q><b>Zateplujete celý dům? Pak je strop 2&nbsp;000&nbsp;000&nbsp;Kč.</b></p>
+            <ul class="ob-req"><li>ušetřit aspoň 30 % energie</li><li>mít obnovitelný zdroj</li><li>žádný kotel na uhlí</li></ul>
+            <div class="seg" role="group" aria-label="Rozsah opravy" data-rozsah><button type="button" data-v="ano" aria-pressed="false">Ano, celý dům<small>do 2 000 000 Kč</small></button><button type="button" data-v="ne" aria-pressed="true">Jen část<small>do 750 000 Kč</small></button></div>
+          </div>
+          <div class="nzu-msgs" data-msgs aria-live="polite"></div>
+        </div>
+        <div class="ob-list" data-list></div>
+      </div>
+    </div>
+
+    <!-- 3 · Váš úvěr -->
+    <div class="ob-step ob-s3" data-step="3">
+      <div class="ob-sh nzu-js"><i>3</i><div><h3>Váš úvěr</h3><p>Počítá se to samo, jak skládáte.</p></div></div>
+      <p class="nzu-sr" data-live aria-live="polite"></p>
       <div class="nzu-res" data-res>
-        <div class="nzu-tiles" aria-live="polite">
-          <div class="tile nzu-t"><span class="nzu-t-l">Můžete si půjčit bez úroku</span><b data-o="uver">1&nbsp;000&nbsp;000&nbsp;Kč</b><small>strop podle pravidel programu</small></div>
-          <div class="tile ink nzu-t"><span class="nzu-t-l">Splácíte</span><b><span data-o="splatka" data-nzu="q.splatka">5 556 Kč</span> <em>měsíčně</em></b><small data-o="splatkaPop">15 let, vrátíte 1&nbsp;000&nbsp;000&nbsp;Kč</small></div>
+        <div class="nzu-tiles ob-tiles">
+          <div class="tile ink nzu-t ob-pay"><span class="nzu-t-l">Splácíte</span><b><span data-o="splatka" data-nzu="q.splatka">5 556 Kč</span> <em>měsíčně</em></b><span class="ob-day nzu-js" data-o-den>to je 183&nbsp;Kč denně</span><small data-o="splatkaPop">15 let, vrátíte 1&nbsp;000&nbsp;000&nbsp;Kč</small>
+            <div class="f nzu-js"><label for="c-doba">Na jak dlouho<output data-c-out="doba">15 let</output></label><input id="c-doba" type="range" min="3" max="15" step="1" value="15" data-c-in="doba"><div class="ends"><span>3 roky</span><span data-c-out="dobaMax">15 let</span></div></div>
+          </div>
+          <div class="tile gold nzu-t ob-borrow"><span class="nzu-t-l">Můžete si půjčit bez úroku</span><b data-o="uver">1&nbsp;000&nbsp;000&nbsp;Kč</b><small>strop podle pravidel programu</small></div>
           <div class="tile white nzu-t nzu-t-pine"><span class="nzu-t-l">Úroky za vás zaplatí stát</span><b data-o="stat" data-nzu="q.stat">498 596 Kč</b><small>proti úvěru za <span data-o="ref" data-nzu="ref">5,79 %</span> ročně</small></div>
         </div>
-        <div class="tile white nzu-graph"><div class="nzu-bars" data-g-root="calc">
+        <div class="ob-res2">
+          <div class="tile white nzu-graph"><div class="nzu-bars" data-g-root="calc">
       <div class="nzu-row"><div class="nzu-row-h"><b>Běžný úvěr</b><span>celkem <span data-g="celkemBezna" data-nzu="q.celkemBezna">1 498 596 Kč</span> · <span data-g="bezna" data-nzu="q.bezna">8 326 Kč</span> měsíčně</span></div>
         <div class="nzu-bar"><i class="j" data-g-w="j" data-nzu-w="q.wJ" style="width:66.73%;"><span>jistina <span data-g="jistina" data-nzu="q.uver">1 000 000 Kč</span></span></i><i class="u" data-g-w="u" data-nzu-w="q.wU" style="width:33.27%;"><span>úrok <span data-g="urok" data-nzu="q.stat">498 596 Kč</span> · platíte vy</span></i></div></div>
       <div class="nzu-row"><div class="nzu-row-h"><b>Úvěr z NZÚ</b><span>celkem <span data-g="celkemNzu" data-nzu="q.uver">1 000 000 Kč</span> · <span data-g="splatka" data-nzu="q.splatka">5 556 Kč</span> měsíčně</span></div>
         <div class="nzu-bar"><i class="j" data-g-w="j" data-nzu-w="q.wJ" style="width:66.73%;"><span>jistina <span data-g="jistina" data-nzu="q.uver">1 000 000 Kč</span></span></i><i class="s" data-g-w="u" data-nzu-w="q.wU" style="width:33.27%;"><span>úrok platí stát</span></i></div></div>
-    </div></div>
-        <details class="tbl nzu-rozpad" data-rozpad hidden><summary>Rozpad po opatřeních</summary><div class="tw" data-rozpad-t></div></details>
+    </div>
+            <div class="inp by-num ob-sazba nzu-js"><label for="nzu-sazba">S jakou sazbou srovnat? <small class="by-opt">nepovinné</small></label><div class="by-suf"><input id="nzu-sazba" inputmode="decimal" autocomplete="off" data-sazba placeholder="5,79"><span>%</span></div><em class="nzu-hint" data-sazba-note>Bez vaší sazby srovnávám s referenční sazbou hypotéky <span data-nzu="ref">5,79 %</span> z přehledu sazeb na tomto webu.</em></div>
+          </div>
+          <div class="tile white ob-mix nzu-js" data-rozpad>
+            <h4>Z čeho se úvěr skládá</h4>
+            <div class="ob-stack" data-stack></div>
+            <ul class="ob-mix-l" data-mix></ul>
+          </div>
+        </div>
         <div class="tile gold nzu-dofin" data-dofin hidden>
           <p>Rekonstrukce stojí o <b data-o="dofin">420&nbsp;000&nbsp;Kč</b> víc, než pokryje úvěr bez úroku. Běžný úvěr na zbytek by stál asi <b data-o="dofinSplatka">3&nbsp;497&nbsp;Kč</b> měsíčně. Dohromady <b data-o="celkem">14&nbsp;364&nbsp;Kč</b> měsíčně.</p>
           <a class="btn p sm" href="/hypotecnikalkulacka/#splatka">Spočítat podrobně <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
 
-      <div class="grid g2 nzu-extra nzu-js">
-        <div class="tile nzu-box">
-          <h4>Kolik ušetříte na energiích <small>nepovinné</small></h4>
-          <div class="inp by-num"><label for="nzu-energie">Kolik ročně platíte za topení a ohřev vody?</label><div class="by-suf"><input id="nzu-energie" inputmode="numeric" autocomplete="off" data-energie placeholder="např. 90 000"><span>Kč</span></div></div>
-          <div class="f"><label for="nzu-uspora">Odhad úspory<output data-uspora-o>15 %</output></label><input id="nzu-uspora" type="range" min="10" max="70" step="5" value="15" data-uspora><div class="ends"><span>10 %</span><span>70 %</span></div></div>
-          <p class="nzu-note">Skutečnou úsporu spočítá energetický specialista. Tohle je váš odhad, ne slib.</p>
-          <p class="nzu-say" data-uspora-txt hidden></p>
-        </div>
-        <div class="tile nzu-box">
-          <h4>Unesu to? <small>nepovinné</small></h4>
-          <div class="inp by-num"><label for="nzu-prijem">Čistý měsíční příjem domácnosti</label><div class="by-suf"><input id="nzu-prijem" inputmode="numeric" autocomplete="off" data-prijem><span>Kč</span></div></div>
-          <div class="inp by-num"><label for="nzu-splatky">Kolik teď měsíčně splácíte (hypotéka, půjčky, leasing)</label><div class="by-suf"><input id="nzu-splatky" inputmode="numeric" autocomplete="off" data-splatky><span>Kč</span></div></div>
-          <p class="nzu-say" data-unesu hidden></p>
-        </div>
+      <div class="grid g3 nzu-extra nzu-js">
+        <details class="tile nzu-box ob-det" data-det>
+          <summary><h4>Kolik to bude stát doopravdy? <small>nepovinné</small></h4></summary>
+          <div class="ob-det-b">
+            <div class="inp by-num"><label for="nzu-cena">Máte nabídku od firmy? Zadejte celkovou cenu.</label><div class="by-suf"><input id="nzu-cena" inputmode="numeric" autocomplete="off" data-cena placeholder="např. 2 376 000"><span>Kč</span></div></div>
+            <p class="nzu-note">Úvěr nikdy nepřekročí skutečnou cenu prací. Co je nad strop, dorovnáte ze svého nebo běžným úvěrem.</p>
+          </div>
+        </details>
+        <details class="tile nzu-box ob-det" data-det>
+          <summary><h4>Kolik ušetříte na energiích <small>nepovinné</small></h4></summary>
+          <div class="ob-det-b">
+            <div class="inp by-num"><label for="nzu-energie">Kolik ročně platíte za topení a ohřev vody?</label><div class="by-suf"><input id="nzu-energie" inputmode="numeric" autocomplete="off" data-energie placeholder="např. 90 000"><span>Kč</span></div></div>
+            <div class="f"><label for="nzu-uspora">Odhad úspory<output data-uspora-o>15 %</output></label><input id="nzu-uspora" type="range" min="10" max="70" step="5" value="15" data-uspora><div class="ends"><span>10 %</span><span>70 %</span></div></div>
+            <p class="nzu-note">Skutečnou úsporu spočítá energetický specialista. Tohle je váš odhad, ne slib.</p>
+            <p class="nzu-say" data-uspora-txt hidden></p>
+          </div>
+        </details>
+        <details class="tile nzu-box ob-det" data-det>
+          <summary><h4>Unesu to? <small>nepovinné</small></h4></summary>
+          <div class="ob-det-b">
+            <div class="inp by-num"><label for="nzu-prijem">Čistý měsíční příjem domácnosti</label><div class="by-suf"><input id="nzu-prijem" inputmode="numeric" autocomplete="off" data-prijem><span>Kč</span></div></div>
+            <div class="inp by-num"><label for="nzu-splatky">Kolik teď měsíčně splácíte (hypotéka, půjčky, leasing)</label><div class="by-suf"><input id="nzu-splatky" inputmode="numeric" autocomplete="off" data-splatky><span>Kč</span></div></div>
+            <p class="nzu-say" data-unesu hidden></p>
+          </div>
+        </details>
       </div>
 
       <div class="nzu-expect">
@@ -483,7 +570,7 @@
           <label class="check"><input type="checkbox" name="souhlas_novinky" value="ano"><span>Souhlasím se zasíláním dalších zpráv k úvěru bez úroku (nepovinné)</span></label>
           <button class="btn p" type="submit">Poslat výpočet</button>
           <p class="fine" style="margin:0">Odesláním formuláře zpracuji vaše údaje pro vyřízení poptávky (čl. 6 odst. 1 písm. b GDPR). Více v <a href="/gdpr/">Ochraně osobních údajů</a>.</p>
-          <div class="ok" role="status"><b>Díky, zpráva odešla.</b>Výpočet vám pošlu e-mailem.</div><p class="send-err fine" role="alert" hidden>Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo volejte <a href="tel:+420778511166">+420 778 511 166</a>.</p>
+          <div class="ok" role="status"><b>Díky, zpráva odešla.</b>Výpočet vám pošlu e-mailem.</div><p class="send-err fine" role="alert" hidden>Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo volejte <a href="tel:+420778511166">+420 778 511 166</a>.</p>
         </form>
         <div class="tile ink nzu-box nzu-verify">
           <h4>Ověřit, jestli mi banka půjčí</h4>
@@ -849,4 +936,4 @@
       <div class="ok" role="status"><b>Díky, zpráva odešla.</b>Ozvu se osobně.</div><p class="send-err fine" role="alert" hidden>Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo volejte <a href="tel:+420778511166">+420 778 511 166</a>.</p>
     </form></dialog>
 
-<script src="/assets/js/ui.js?v=nzu3"></script><script src="/assets/js/nzu-calc.js?v=nzu3"></script><script src="/assets/js/nzu.js?v=nzu3"></script></body></html>
+<script src="/assets/js/ui.js?v=nzu3"></script><script src="/assets/js/nzu-calc.js?v=nzu4"></script><script src="/assets/js/nzu.js?v=nzu4"></script></body></html>
