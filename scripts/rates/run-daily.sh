@@ -4,7 +4,7 @@
 # Každý běh:
 #   1. v oddělené čisté kopii repozitáře stáhne aktuální main (nic nerozdělaného se nepřepíše),
 #   2. přečte sazby z webů bank (collect-rates.mjs),
-#   3. zapíše je do hypotecnikalkulacka/index.html (apply-to-html.mjs),
+#   3. zapíše je do hypotecnikalkulacka/index.html a přepočítá stránky NZÚ (apply-to-html.mjs),
 #   4. pokud se stránka změnila, commitne a pushne do main (GitHub Pages web sám nasadí).
 #
 # Použití:  run-daily.sh [--no-push]
@@ -35,10 +35,11 @@ node scripts/rates/apply-to-html.mjs; APPLY=$?
 # apply: 0 = vše ověřeno, 2 = některý řádek nešel ověřit (zůstal se starým datem), jiné = chyba
 [ "$APPLY" -le 2 ] || fail "zápis sazeb do stránky selhal (kód $APPLY)"
 
-if git diff --quiet -- hypotecnikalkulacka/index.html scripts/rates/rates-snapshot.json; then
+PAGES="hypotecnikalkulacka/index.html nova-zelena-usporam/index.html oprav-dum-po-babicce/index.html scripts/rates/rates-snapshot.json"
+if git diff --quiet -- $PAGES; then
   echo "Beze změny."
 else
-  git add hypotecnikalkulacka/index.html scripts/rates/rates-snapshot.json
+  git add $PAGES
   git -c user.name="Marek Marek" -c user.email="marekmarek@Marek--MacBook-Pro.local" \
     commit -q -m "chore(rates): denní aktualizace sazeb $(date +%F)" || fail "commit selhal"
   if [ "$PUSH" = 1 ]; then

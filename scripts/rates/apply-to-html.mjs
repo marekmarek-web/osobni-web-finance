@@ -11,11 +11,19 @@
  *    U nich zůstává viditelné jejich původní datum a datum v poznámce pod tabulkou = nejstarší z řádků.
  *  - Řádky se řadí podle RPSN, nejlepší dostane třídu "best".
  *
- * Použití:  node scripts/rates/apply-to-html.mjs [--html cesta] [--snapshot cesta] [--dry]
+ * Stránky Nové zelené úsporám (NZU_PAGES) přebírají srovnávací sazbu z data-ref sekce #splatka
+ * na hypoteční kalkulačce a přepočítají čísla, která na ní závisí (data-nzu, data-nzu-w, data-nzu-ref).
+ *
+ * Použití:  node scripts/rates/apply-to-html.mjs [--html cesta] [--snapshot cesta] [--nzu-root složka] [--dry]
  */
 import { readFile, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const NZU_CALC = require("../../assets/js/nzu-calc.js");
+export const NZU_PAGES = ["nova-zelena-usporam/index.html", "oprav-dum-po-babicce/index.html"];
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MAX_AGE_MS = 36 * 3_600_000;
@@ -140,6 +148,19 @@ export function applyToHtml(html, snapshot, now = new Date()) {
   return { html: out, report };
 }
 
+/** Referenční sazba hypotéky z hypoteční kalkulačky (sekce #splatka, atribut data-ref). */
+export function mortgageRef(html) {
+  const m = /<section[^>]*\bid="splatka"[^>]*\bdata-ref="([\d.]+)"/.exec(html);
+  return m ? Number(m[1]) : null;
+}
+
+/** Přepíše srovnávací sazbu a čísla na ní závislá ve stránce NZÚ. */
+export function applyNzu(nzuHtml, ref) {
+  const { html, missing } = NZU_CALC.applyStatic(nzuHtml, ref);
+  if (missing.length) throw new Error(`Neznámé klíče data-nzu: ${missing.join(", ")}`);
+  return html;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const arg = (n, d) => (args.includes(n) ? resolve(args[args.indexOf(n) + 1]) : d);
@@ -154,6 +175,22 @@ async function main() {
   else {
     await writeFile(htmlPath, out, "utf8");
     console.log("\nStránka hypotecnikalkulacka/index.html aktualizována.");
+  }
+
+  const ref = mortgageRef(out);
+  if (!ref) {
+    console.log("\nNZÚ: na hypoteční kalkulačce chybí data-ref v sekci #splatka, stránky NZÚ beze změny.");
+  } else {
+    const nzuRoot = arg("--nzu-root", resolve(HERE, "../.."));
+    for (const p of NZU_PAGES) {
+      const file = resolve(nzuRoot, p);
+      let page;
+      try { page = await readFile(file, "utf8"); } catch { console.log(`NZÚ: ${p} nenalezeno, přeskočeno.`); continue; }
+      const next = applyNzu(page, ref);
+      if (next === page) console.log(`NZÚ: ${p} beze změny (sazba ${ref} %).`);
+      else if (args.includes("--dry")) console.log(`NZÚ: ${p} by se přepočítala na sazbu ${ref} % (--dry, nepřepsáno).`);
+      else { await writeFile(file, next, "utf8"); console.log(`NZÚ: ${p} přepočítána na sazbu ${ref} %.`); }
+    }
   }
   process.exit(report.some((r) => r.startsWith("NEOVĚŘENO")) ? 2 : 0);
 }

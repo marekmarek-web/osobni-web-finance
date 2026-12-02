@@ -161,3 +161,27 @@ test('doplňky: statické hodnoty a přepis HTML', () => {
   // malá částka 120 000 Kč
   assert.ok(kody(C.nzuCalc({ rezim: 'rychle', castka: 120000, sazbaRef: R })).includes('malaCastka'));
 });
+
+test('stránky: FAQPage odpovídá viditelným otázkám a JSON-LD jde načíst', async () => {
+  const fs = require('node:fs');
+  const F = await import('./faq-schema.mjs');
+  for (const p of F.PAGES) {
+    const html = fs.readFileSync(require('node:path').join(__dirname, '../..', p), 'utf8');
+    const vis = F.visibleFaq(html);
+    assert.ok(vis.length >= 5, p);
+    assert.deepEqual(F.schemaFaq(html), vis, p);
+  }
+});
+
+test('denní skript sazeb: jiná sazba přepočítá čísla na stránce NZÚ', async () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const R = await import('../rates/apply-to-html.mjs');
+  const root = path.join(__dirname, '../..');
+  assert.equal(R.mortgageRef(fs.readFileSync(path.join(root, 'hypotecnikalkulacka/index.html'), 'utf8')) > 0, true);
+  const page = fs.readFileSync(path.join(root, R.NZU_PAGES[0]), 'utf8');
+  assert.equal(R.applyNzu(page, 5.79), page, 'stránka je zapsaná pro aktuální sazbu');
+  const nb = (s) => s.replace(/ /g, ' ');
+  const changed = nb(R.applyNzu(page, 5));
+  assert.match(changed, /data-ref="5"/);
+  assert.match(changed, /<b data-m="stat" data-nzu="q.stat">423 429 Kč<\/b>/);
+});

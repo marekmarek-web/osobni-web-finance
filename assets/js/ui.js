@@ -53,6 +53,7 @@
     return fetch('https://www.aidvisora.cz/api/public/web-leads/wlf_ZIYuSu3L5Q4UK9HQMNP5_bP1', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctl.signal })
       .then((r) => { if (!r.ok) throw new Error(r.status); }).finally(() => clearTimeout(t));
   };
+  window.MM_sendLead = sendLead; // pro tichou poptávku na stránce NZÚ (assets/js/nzu.js)
   function wireForm(form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();

@@ -1,0 +1,223 @@
+/* Nová zelená úsporám: pilíř, kalkulačka a stránka o babičce. Jen tokeny ze site.css.
+   --pine = to, co platí stát; --clay = to, co byste platili vy. */
+.nzu-nojs{display:none}
+html.no-js .nzu-nojs{display:block}
+html.no-js .nzu-js{display:none!important}
+.nzu-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nzu-line{margin-top:18px;padding:0 clamp(6px,1vw,14px);color:var(--mute);max-width:60em}
+.nzu-line a,.nzu-prose a,.nzu-not a,.faq details p a,.nzu-hooks a,.nzu-yn a,.nzu-src a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.tile.ink .nzu-line a,.tile.ink.nzu-prose a{color:#fff}
+.nzu-lead2{margin:0 0 14px;font-size:clamp(17px,1.3vw,20px);color:var(--ink)}
+.nzu-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.nzu-prose p+p,.nzu-prose p+ul,.nzu-prose ul+p,.nzu-prose ol+p,.nzu-prose p+ol{margin-top:14px}
+.nzu-prose h3{margin-bottom:12px}
+.nzu-ol,.nzu-ul{display:grid;gap:10px}
+.nzu-ol{counter-reset:n}.nzu-ol li{position:relative;padding-left:40px;counter-increment:n}
+.nzu-ol li::before{content:counter(n);position:absolute;left:0;top:-2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:600 14px/1 var(--head)}
+.nzu-ul li{position:relative;padding-left:22px}.nzu-ul li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.nzu-three{margin-top:var(--gap)}.nzu-three h3{font-size:clamp(19px,1.6vw,23px)}.nzu-three p{margin-top:10px;color:var(--mute)}
+
+/* Hero */
+.nzu-hero .nzu-hero-txt{justify-content:flex-end}
+.nzu-hero .proof{margin-top:4px}
+.nzu-hero .fine a{text-decoration:underline}
+.nzu-mini{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.nzu-mini-q{font:700 clamp(24px,2.3vw,34px)/1.15 var(--head);letter-spacing:-.02em}
+.nzu-mini-q b{color:var(--gold);white-space:nowrap}
+.nzu-mini .f>label{color:#B9BBC2}
+.nzu-mini .ends{color:#8E9099}
+.nzu-mini-out{display:grid;gap:2px;margin-top:14px}
+.nzu-mini-out div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16px;color:#B9BBC2}
+.nzu-mini-out dt{min-width:5.2em}
+.nzu-mini-out dd{margin:0}
+.nzu-mini-out b{font:700 clamp(24px,2.2vw,32px)/1.05 var(--head);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:4px}
+.nzu-mini-out .hi b{color:var(--gold)}
+.nzu-mini-fine{margin-top:8px;font-size:13px;color:#B9BBC2}
+
+/* Infografika „Kam jdou vaše splátky“ */
+.nzu-ig{margin:0;display:flex;flex-direction:column}
+.nzu-ig-h{font:700 clamp(20px,1.8vw,26px)/1.15 var(--head);letter-spacing:-.02em}
+.nzu-ig-cap{margin-top:16px;font-size:15px;color:var(--mute)}.nzu-ig-cap b{color:var(--ink)}
+.nzu-bars{display:grid;gap:22px;margin-top:18px}
+.nzu-row-h{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.nzu-row-h b{font-size:16px;color:var(--ink)}
+.nzu-row-h span span{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nzu-bar{display:flex;gap:3px;margin-top:8px;min-height:46px}
+.nzu-bar i{display:flex;align-items:center;min-width:0;padding:6px 10px;font:500 12.5px/1.2 var(--body);font-style:normal;transition:width .4s var(--ease);overflow:hidden}
+.nzu-bar i span{display:block;min-width:0}
+.nzu-bar i span span{display:inline;white-space:nowrap;font-weight:700}
+.nzu-bar .j{background:var(--ink);color:#fff;border-radius:10px 3px 3px 10px}
+.nzu-bar .u{background:var(--clay);color:#fff;border-radius:3px 10px 10px 3px}
+.nzu-bar .s{background:transparent;color:var(--pine);border:2px dashed var(--pine);border-radius:3px 10px 10px 3px;font-weight:700}
+.nzu-bar .j:only-child{border-radius:10px}
+
+/* Kalkulačka */
+.nzu-nojs.warn{margin:0 0 12px}
+.nzu-grid{margin-top:0;align-items:start}
+.nzu-ctrl{display:flex;flex-direction:column;padding:clamp(16px,2vw,26px)}
+.nzu-mode{display:flex;width:100%}.nzu-mode button{flex:1}
+.nzu-step{margin:18px 0 0;padding:0;border:0;min-width:0}
+.nzu-step legend{display:flex;align-items:center;gap:10px;padding:0;margin-bottom:10px;font:700 18px/1.2 var(--head);letter-spacing:-.01em}
+.nzu-step legend i,.nzu-out-h i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);font:700 14px/1 var(--head);font-style:normal;flex:none}
+.nzu-step legend small{font:400 12.5px var(--body);color:var(--mute)}
+.nzu-cards{display:grid;gap:6px}
+.nzu-card{border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.nzu-card.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.nzu-card-h{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 14px;cursor:pointer}
+.nzu-card-h input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}
+.nzu-card-h b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.nzu-card-h small{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.nzu-card.off{opacity:.5}.nzu-card.off .nzu-card-h{cursor:not-allowed}
+.nzu-card-b{display:grid;gap:10px;padding:0 14px 14px}
+.nzu-card-b .by-num{margin-top:0}
+.nzu-card-b .inp input,.nzu-card-b .inp select{background:var(--sand);box-shadow:none}
+.nzu-card-b .f{margin-top:4px}
+.nzu-hint{display:block;margin-top:5px;font-style:normal;font-size:12.5px;color:var(--mute)}
+.nzu-odhad{margin-top:12px}
+.nzu-odhad-b{display:grid;gap:10px;margin-top:10px;padding:14px;border-radius:var(--r-m);background:#fff}
+.nzu-odhad-b .inp input{background:var(--sand);box-shadow:none}
+.nzu-two-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nzu-two-in .by-num{margin-top:0}
+.nzu-note{font-size:13px;line-height:1.45;color:var(--mute)}
+.nzu-pam{margin-top:14px}
+.nzu-navrh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.nzu-link{padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.nzu-25{margin-top:12px}
+.nzu-ctrl>.by-num{margin-top:18px}
+
+.nzu-out{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.nzu-out-h{display:flex;align-items:center;gap:10px;font-size:20px}
+.nzu-msgs{display:grid;gap:8px}.nzu-msgs:empty{display:none}.nzu-msgs .warn{margin:0}
+.nzu-msgs .warn button{margin-left:6px}
+.nzu-res{display:flex;flex-direction:column;gap:var(--gap)}
+.nzu-res.dim{opacity:.35}
+.nzu-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.nzu-t{display:flex;flex-direction:column;gap:6px;padding:clamp(18px,1.8vw,26px)}
+.nzu-t-l{font-size:14.5px;font-weight:500;color:var(--mute)}.tile.ink .nzu-t-l{color:#B9BBC2}
+.nzu-t>b{font:700 clamp(28px,2.6vw,40px)/1.05 var(--head);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nzu-t>b span{white-space:nowrap}
+.nzu-t>b em{font-style:normal;font-size:.48em;font-weight:600;letter-spacing:0;color:#B9BBC2;white-space:nowrap}
+.nzu-t small{font-size:13.5px;color:var(--mute);line-height:1.35}
+.nzu-t-pine>b{color:var(--pine)}
+.nzu-graph{padding:clamp(16px,1.8vw,24px)}.nzu-graph .nzu-bars{margin-top:0}
+.nzu-rozpad{margin-top:0}
+.nzu-rozpad td,.nzu-rozpad th{white-space:normal}
+.nzu-dofin{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.nzu-dofin b{white-space:nowrap}
+.nzu-extra,.nzu-acts{gap:var(--gap)}
+.nzu-box{display:flex;flex-direction:column;gap:10px}
+.nzu-box h4{font:700 19px/1.2 var(--head);letter-spacing:-.01em}.nzu-box h4 small{font:400 12.5px var(--body);color:var(--mute)}
+.nzu-box .by-num{margin-top:0}
+.nzu-box .f{margin-top:0}
+.nzu-box .inp input{background:#fff}
+.tile.white.nzu-box .inp input{background:var(--sand)}
+.nzu-say{padding:12px 14px;border-radius:var(--r-m);background:#fff;font-size:14.5px;line-height:1.45;font-weight:500}
+.nzu-say small{display:block;margin-top:4px;font-weight:400;color:var(--mute)}
+.nzu-expect{padding:0 4px;font-size:13.5px;line-height:1.5;color:var(--mute)}.nzu-expect p+p{margin-top:8px}
+.nzu-verify{justify-content:space-between}.nzu-verify .btn{align-self:flex-start;white-space:normal;text-align:left}
+.nzu-acts .form .btn{width:100%}
+
+/* Dům s body */
+.nzu-house-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--gap)}
+.nzu-house{display:flex;flex-direction:column;gap:14px;padding:clamp(14px,1.8vw,26px)}
+.nzu-svgbox{position:relative;aspect-ratio:600/440;width:100%}
+.nzu-svg{display:block;width:100%;height:100%;color:var(--ink)}
+.nzu-dot{position:absolute;display:grid;place-items:center;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #fff;border-radius:50%;background:var(--gold);color:var(--ink);font:700 14px/1 var(--head);cursor:pointer;box-shadow:0 2px 10px rgba(22,24,29,.25);transition:transform .2s var(--ease),background .2s}
+.nzu-dot:hover{transform:scale(1.1)}
+.nzu-dot[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--gold)}
+.nzu-house-card{min-height:76px;padding:14px 16px;border-radius:var(--r-m);background:var(--sand);font-size:15px;line-height:1.45}
+.nzu-house-card b{display:block;font:700 18px/1.2 var(--head)}
+.nzu-house-card strong{font-weight:700}
+html.no-js .nzu-house-card,html.no-js .nzu-dot{display:none}
+.nzu-pts{display:grid;gap:2px;align-content:start;padding:clamp(10px,1.4vw,18px)}
+.nzu-pt-b{display:flex;gap:12px;align-items:flex-start;width:100%;padding:9px 10px;border:0;border-radius:var(--r-m);background:none;text-align:left;font-size:14.5px;line-height:1.4;color:var(--mute);cursor:pointer;transition:background .2s}
+.nzu-pt-b i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--ink);font:700 13px/1 var(--head);font-style:normal}
+.nzu-pt-b b{color:var(--ink);font-weight:600}.nzu-pt-b strong{color:var(--ink);font-weight:600}
+.nzu-pt-b:hover,.nzu-pt-b[aria-pressed=true]{background:#fff}
+.nzu-pt-b[aria-pressed=true] i{background:var(--ink);color:#fff}
+.nzu-a6{margin-top:var(--gap);padding:0 clamp(6px,1vw,14px)}
+.nzu-a6 .tw{max-height:none}
+.nzu-a6 table{margin-top:14px}.nzu-a6 caption{text-align:left;font-weight:600;color:var(--ink);padding-bottom:6px}
+.nzu-a6 td,.nzu-a6 th{white-space:normal;vertical-align:top}
+.nzu-a6 td:not(:first-child){min-width:7em}
+.nzu-not{margin-top:var(--gap)}.nzu-not p{max-width:60em}
+
+/* Pro koho */
+.nzu-yn ul{display:grid;gap:12px;margin-top:20px}
+.nzu-yn li{position:relative;padding-left:28px}
+.nzu-yes li::before,.nzu-no li::before{position:absolute;left:0;top:0;font-weight:700}
+.nzu-yes li::before{content:"✓"}.nzu-no li::before{content:"×";font-size:1.15em;line-height:1.2}
+
+/* Háčky, pět vět */
+.nzu-hooks .tile,.nzu-five .tile{display:flex;flex-direction:column;gap:12px}
+.nzu-hooks p{color:var(--mute)}.nzu-hooks .tile.ink p{color:#B9BBC2}
+.nzu-num-g{background:var(--gold);color:var(--ink)}
+.nzu-five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nzu-five p{color:var(--mute)}.nzu-five b{display:block;margin-bottom:6px;color:var(--ink);font:700 18px/1.2 var(--head)}
+
+/* Tabulky s textem */
+.nzu-tablebox{padding:clamp(16px,2vw,30px)}
+.nzu-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nzu-table{min-width:520px}
+.nzu-table th,.nzu-table td{white-space:normal;text-align:left;vertical-align:top;padding:12px 14px 12px 0}
+.nzu-table thead th{font:700 16px/1.2 var(--head)}
+.nzu-table tbody th{font-weight:600;color:var(--ink);width:24%}
+.nzu-table td{color:var(--ink-2)}
+
+/* Modelové domy */
+.nzu-ex{display:flex;flex-direction:column;gap:14px}
+.nzu-ex h3{font-size:clamp(20px,1.7vw,24px)}
+.nzu-ex .tw{overflow-x:auto}
+.nzu-ex table{font-size:13.5px}.nzu-ex td,.nzu-ex th{white-space:normal;padding:6px 8px 6px 0}
+.nzu-ex td:last-child,.nzu-ex th:last-child{white-space:nowrap;padding-right:0}
+.nzu-ex tr.sum td{border-bottom:0}
+.nzu-exl{display:grid;gap:6px;margin-top:auto;font-size:14.5px}
+.nzu-exl li{padding:8px 12px;border-radius:12px;background:#fff}
+.nzu-exl li.hi{background:var(--ink);color:#fff}
+.nzu-exl span,.nzu-exl b{white-space:nowrap}
+
+/* Postup */
+.nzu-yes3 dl{display:grid;gap:4px;margin-top:14px;font-size:14.5px}
+.nzu-yes3 dt{font-size:12.5px;font-weight:600;color:var(--mute);margin-top:6px}
+.nzu-yes3 dd{margin:0}
+.nzu-steps{display:grid;gap:var(--gap);margin-top:clamp(24px,3vw,40px)}
+.nzu-steps li{display:flex;gap:clamp(14px,2vw,26px);align-items:flex-start}
+.nzu-steps h3{font-size:clamp(19px,1.7vw,24px)}
+.nzu-steps p{margin-top:8px;color:var(--mute);max-width:46em}
+.nzu-steps .tile.gold p{color:var(--ink-2)}
+.nzu-steps .tile.gold .num{background:var(--ink)}
+.nzu-who{margin-top:var(--gap);align-items:stretch}
+.nzu-who h3{margin-bottom:12px}
+.nzu-urgent{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.nzu-big{font:700 clamp(24px,2.4vw,36px)/1.12 var(--head);letter-spacing:-.025em}
+
+/* Zdroje */
+.nzu-src .tile>p{margin-top:12px;max-width:62em;font-size:15px;color:var(--ink-2)}
+.nzu-rp{margin:12px 0 0;padding:16px 18px;border-left:4px solid var(--gold-mark);border-radius:var(--r-m);background:var(--sand);font-size:14px;line-height:1.55;max-width:62em}
+.nzu-rp p+p{margin-top:10px}
+
+/* Lišta se souhrnem (stejná jako na důchodové kalkulačce) */
+.dsum{position:fixed;left:50%;bottom:16px;z-index:30;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:8px 8px 8px 20px;border-radius:999px;background:var(--ink);color:#B9BBC2;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:nowrap}
+.dsum b{color:#fff}
+
+/* Stránka o babičce */
+.nzu-bh .simple-hero{padding-bottom:clamp(18px,2vw,30px)}
+.nzu-bh .pill{background:var(--sand)}
+.nzu-bh .cta{margin-top:26px}
+.nzu-qs{display:grid;gap:10px;counter-reset:q;margin-top:14px}
+.nzu-qs li{position:relative;padding-left:40px;counter-increment:q}
+.nzu-qs li::before{content:counter(q);position:absolute;left:0;top:-2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);font:700 14px/1 var(--head)}
+
+@media(max-width:1020px){
+  .nzu-two,.nzu-house-grid{grid-template-columns:1fr}
+  .nzu-five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nzu-tiles{grid-template-columns:1fr 1fr}.nzu-tiles>.tile:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .nzu-tiles,.nzu-five{grid-template-columns:1fr}
+  .nzu-mini-out div{font-size:15px}
+  .nzu-steps li{flex-direction:column;gap:12px}
+  .nzu-dot{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:13px}
+  .dsum{bottom:76px;gap:10px;padding-left:14px;font-size:13px}
+  .sum-on .callbar{display:none}.sum-on .dsum{bottom:calc(14px + env(safe-area-inset-bottom))}
+  .nzu-bar i{padding:5px 7px;font-size:11.5px}
+}
+@media print{.dsum,.nzu-js{display:none!important}}
