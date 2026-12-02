@@ -44,11 +44,7 @@ function sestav(d) {
   const sirka = Math.max(...radky.map((r) => r[0].length)) + 2;
   const tabText = radky.map((r) => (r[0] + ':').padEnd(sirka + 1) + r[1]).join('\n');
   const text = odstavce.map((o) => (o === null ? tabText : o)).filter(Boolean).join('\n\n') + '\n\n--\n' + paticka.join('\n');
-  const tabHtml = '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0 16px">' + radky.map((r) =>
-    `<tr><td style="padding:6px 18px 6px 0;color:#5C5E66">${esc(r[0])}</td><td style="padding:6px 0;font-weight:600">${esc(r[1])}</td></tr>`).join('') + '</table>';
-  const html = '<div style="font:16px/1.55 -apple-system,Segoe UI,Arial,sans-serif;color:#16181D;max-width:560px">' +
-    odstavce.map((o) => (o === null ? tabHtml : o ? `<p style="margin:0 0 14px">${esc(o).replace(/\n/g, '<br>').replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#16181D">$1</a>')}</p>` : '')).join('') +
-    `<p style="margin:22px 0 0;padding-top:14px;border-top:1px solid #E4E0D6;font-size:12.5px;line-height:1.5;color:#5C5E66">${paticka.map(esc).join('<br>').replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#5C5E66">$1</a>')}</p></div>`;
+  const html = require('./nzu-mail.js').mailVypocet(d);
   return { subject: `Váš výpočet: ${kc(splatka)} měsíčně`, text, html };
 }
 
