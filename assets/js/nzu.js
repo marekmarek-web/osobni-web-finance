@@ -590,9 +590,13 @@
         ev('nzu_email_vypocet', { uver: lastOut ? lastOut.uver : 0 });
         // E-mail s výpočtem návštěvníkovi. Poptávka už odešla do Aidvisory; když tohle selže, nic se neztratí.
         if (LIVE && email && lastOut && !lastOut.podMinimem) {
+          const HM = { fasada: 'stena', tc: 'zdroj' };
+          const d = lastIn.dum || {};
           fetch(MAIL_API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
             email, uver: lastOut.uver, doba: lastOut.doba, sazba: lastOut.sazbaRef, dofin: lastOut.dofinancovani || 0,
             opatreni: (lastOut.polozky || []).map((x) => x.nazev).join(', '),
+            vstup: { komplexni: !!lastIn.komplexni, doba: lastOut.doba, sazbaRef: lastOut.sazbaRef, cenaRealizace: lastIn.cenaRealizace || undefined, opatreni: lastIn.opatreni },
+            dum: { plocha: d.plocha, podlazi: d.podlazi, rok: d.rok, topeni: d.topeni, hotovo: (d.hotovo || []).map((x) => HM[x] || x) },
           }) }).catch(() => {});
         }
       }
