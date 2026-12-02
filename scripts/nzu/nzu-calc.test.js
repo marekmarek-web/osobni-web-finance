@@ -185,3 +185,57 @@ test('denní skript sazeb: jiná sazba přepočítá čísla na stránce NZÚ', 
   assert.match(changed, /data-ref="5"/);
   assert.match(changed, /<b data-m="stat" data-nzu="q.stat">423 429 Kč<\/b>/);
 });
+
+/* --- Skladačka „Váš dům“ --- */
+test('15 · rychlé starty dávají modelové domy A, B, C', () => {
+  const P = C.PRESETY;
+  const a = C.nzuCalc({ rezim: 'dum', komplexni: P.babicka.komplexni, opatreni: P.babicka.opatreni, sazbaRef: R });
+  assert.equal(a.uver, 1956000); assert.equal(a.doba, 15); assert.equal(r(a.splatka), 10867);
+  const b = C.nzuCalc({ rezim: 'dum', komplexni: P.cerpadlo.komplexni, opatreni: P.cerpadlo.opatreni, sazbaRef: R });
+  assert.equal(b.uver, 670000); assert.equal(b.doba, 15); assert.equal(r(b.splatka), 3722);
+  const c = C.nzuCalc({ rezim: 'dum', komplexni: P.okna.komplexni, opatreni: P.okna.opatreni, sazbaRef: R });
+  assert.equal(c.uver, 300000); assert.equal(c.maxDoba, 10); assert.equal(r(c.splatka), 2500);
+  assert.equal(C.vypadaKomplexne(P.babicka.opatreni), true);
+  assert.equal(C.vypadaKomplexne(P.cerpadlo.opatreni), false);
+});
+
+test('16 · rok dokončení: zateplení před 1. 7. 2013, zdroje před 1. 1. 2023', () => {
+  assert.deepEqual(C.povolenoPodleRoku('1980-2012'), { zatepleni: true, zdroje: true, nic: false });
+  assert.deepEqual(C.povolenoPodleRoku('2013-2022'), { zatepleni: false, zdroje: true, nic: false });
+  assert.deepEqual(C.povolenoPodleRoku('2023+'), { zatepleni: false, zdroje: false, nic: true });
+  assert.deepEqual(C.povolenoPodleRoku(null), { zatepleni: true, zdroje: true, nic: false });
+  const op = C.PRESETY.babicka.opatreni;
+  const m = C.omezitPodleDomu(op, { rok: '2013-2022' });
+  assert.deepEqual(Object.keys(m.opatreni).sort(), ['fve', 'zdroj']);
+  assert.deepEqual(m.vyrazeno.sort(), ['okna', 'stena', 'strop', 'zemina']);
+  assert.equal(C.nzuCalc({ rezim: 'dum', opatreni: m.opatreni, sazbaRef: R }).uver, 550000);
+  assert.deepEqual(Object.keys(C.omezitPodleDomu(op, { rok: '2023+' }).opatreni), []);
+  assert.equal(C.duvodVypnuti('stena', { rok: '2013-2022' }).text, C.TEXT.zatepleniRok);
+  assert.equal(C.duvodVypnuti('fve', { rok: '2023+' }).text, C.TEXT.zdrojeRok);
+  assert.equal(C.duvodVypnuti('fve', { rok: '2013-2022' }), null);
+});
+
+test('17 · hotové věci a žaluzie bez oken', () => {
+  const dum = { hotovo: ['okna', 'strecha', 'tc'] };
+  assert.equal(C.duvodVypnuti('okna', dum).kod, 'hotovo');
+  assert.equal(C.duvodVypnuti('strop', dum).kod, 'hotovo');
+  assert.equal(C.duvodVypnuti('zdroj', dum).kod, 'hotovo');
+  assert.equal(C.duvodVypnuti('stena', dum), null);
+  const m = C.omezitPodleDomu({ okna: 20, stineni: 10, zdroj: 'tc-vzduch-voda', voda: true }, dum);
+  assert.deepEqual(m.opatreni, { voda: true });
+  assert.deepEqual(m.vyrazeno.sort(), ['okna', 'stineni', 'zdroj']);
+  assert.deepEqual(C.omezitPodleDomu({ stena: 50, stineni: 10 }, {}).opatreni, { stena: 50, stineni: 10 });
+});
+
+test('18 · odhad domu a shrnutí s domem', () => {
+  const e = C.odhadDomu(120, 2), p = C.odhadPloch(120, 2);
+  assert.equal(e.stena, p.stena); assert.equal(e.okna, p.okna); assert.equal(e.strop, 60); assert.equal(e.zemina, 60);
+  assert.equal(e.strecha, 78); assert.equal(e.stineni, r(p.okna * 0.6));
+  const inp = { rezim: 'dum', opatreni: { okna: 25 }, sazbaRef: R, dum: { plocha: 120, podlazi: 2, rok: '1946-1979', topeni: 'uhli', hotovo: ['fve', 'tc'] } };
+  const s = C.shrnuti(inp, C.nzuCalc(inp)).split('\n');
+  assert.equal(s[2], 'Dům: 120 m², patrový (2 podlaží), dokončen 1946–1979, topí uhlí, hotové: fotovoltaika, tepelné čerpadlo');
+  assert.equal(s[3], 'Opatření: okna 25 m²');
+  // bez domu zůstává shrnutí beze změny
+  assert.ok(!C.shrnuti({ rezim: 'dum', opatreni: { okna: 25 }, sazbaRef: R }, C.nzuCalc({ rezim: 'dum', opatreni: { okna: 25 }, sazbaRef: R })).includes('Dům:'));
+  assert.equal(C.popisDomu({ plocha: 90, podlazi: 1 }), 'Dům: 90 m², přízemní, hotové: nic');
+});

@@ -54,7 +54,91 @@
     jenSKombinaci: 'Zelená střecha, dešťová a šedá voda: jen spolu se zateplením nebo zdrojem energie.',
     unesuDovetek: 'Je to hrubé vodítko, ne posouzení banky.',
     uspora: 'Skutečnou úsporu spočítá energetický specialista. Tohle je váš odhad, ne slib.',
+    zatepleniRok: 'Zateplení, okna a žaluzie program uzná jen u domů dokončených před 1. 7. 2013.',
+    zdrojeRok: 'Topení, fotovoltaiku, ohřev vody a větrání program uzná jen u domů dokončených před 1. 1. 2023.',
+    novyDum: 'Tenhle program je pro starší domy. Zateplení jde u domů dokončených před 1. 7. 2013, zdroje energie před 1. 1. 2023.',
+    uhli: 'U celkové renovace musí kotel na uhlí pryč.',
+    hotovo: 'Máte hotové.',
+    stineniBez: 'Jen spolu s okny nebo fasádou.',
   };
+
+  /* --- Skladačka „Váš dům“: rok dokončení, topení, co už je hotové, rychlé starty ---
+     Rok dokončení (pokyny): zateplení (oblast A) jen u domů dokončených před 1. 7. 2013,
+     zdroje energie (oblast C) jen u domů dokončených před 1. 1. 2023. */
+  const ROKY = [
+    { id: 'do1945', nazev: 'do 1945', zatepleni: true, zdroje: true },
+    { id: '1946-1979', nazev: '1946–1979', zatepleni: true, zdroje: true },
+    { id: '1980-2012', nazev: '1980–2012', zatepleni: true, zdroje: true },
+    { id: '2013-2022', nazev: '2013–2022', zatepleni: false, zdroje: true },
+    { id: '2023+', nazev: '2023 a novější', zatepleni: false, zdroje: false },
+  ];
+  const TOPENI = { uhli: 'uhlí', plyn: 'plyn', elektrina: 'elektřina', drevo: 'dřevo nebo pelety', tc: 'tepelné čerpadlo' };
+  const HOTOVO = { okna: 'nová okna', fasada: 'zateplená fasáda', strecha: 'zateplená střecha nebo strop', fve: 'fotovoltaika', tc: 'tepelné čerpadlo' };
+  /** Která opatření „hotová věc“ vylučuje z nabídky. */
+  const HOTOVO_VYLUCUJE = { okna: ['okna'], fasada: ['stena'], strecha: ['strecha', 'strop'], fve: ['fve'], tc: ['zdroj'] };
+  /** Oblast programu podle opatření: A zateplení, C zdroje energie, D voda a zelená střecha. */
+  const OBLAST = {
+    stena: 'A', strecha: 'A', strop: 'A', zemina: 'A', okna: 'A', stineni: 'A',
+    zdroj: 'C', voda: 'C', fve: 'C', vzt: 'C', odpadniVoda: 'C',
+    zelenaStrecha: 'D', destovka: 'D', sedaVoda: 'D',
+  };
+  /** Tři modelové domy ze stránky (karty A, B, C) jako rychlé starty. */
+  const PRESETY = {
+    babicka: { nazev: 'Dům po babičce', rok: '1946-1979', komplexni: true, opatreni: { stena: 160, strop: 80, okna: 28, zemina: 70, zdroj: 'tc-vzduch-voda', fve: { kwp: 5, kwh: 5 } } },
+    cerpadlo: { nazev: 'Čerpadlo a panely', rok: '1980-2012', komplexni: false, opatreni: { zdroj: 'tc-vzduch-voda', fve: { kwp: 8, kwh: 8 } } },
+    okna: { nazev: 'Jen okna', rok: null, komplexni: false, opatreni: { okna: 25 } },
+  };
+
+  const rokInfo = (rok) => ROKY.find((r) => r.id === rok) || null;
+  /** Co program u domu z daného období uzná. Bez zadaného roku se nic nevylučuje. */
+  function povolenoPodleRoku(rok) {
+    const r = rokInfo(rok);
+    return r ? { zatepleni: r.zatepleni, zdroje: r.zdroje, nic: !r.zatepleni && !r.zdroje } : { zatepleni: true, zdroje: true, nic: false };
+  }
+  /** Proč je opatření vypnuté (rok, hotová věc, žaluzie bez oken a fasády), nebo null. */
+  function duvodVypnuti(id, dum, op) {
+    dum = dum || {};
+    const p = povolenoPodleRoku(dum.rok);
+    if (OBLAST[id] === 'A' && !p.zatepleni) return { kod: 'rok', text: TEXT.zatepleniRok };
+    if (OBLAST[id] === 'C' && !p.zdroje) return { kod: 'rok', text: TEXT.zdrojeRok };
+    if (OBLAST[id] === 'D' && p.nic) return { kod: 'rok', text: TEXT.novyDum };
+    const hot = dum.hotovo || [];
+    if (hot.some((h) => (HOTOVO_VYLUCUJE[h] || []).includes(id))) return { kod: 'hotovo', text: TEXT.hotovo };
+    if (id === 'stineni' && op && !(pos(op.okna) > 0 || pos(op.stena) > 0)) return { kod: 'stineni', text: TEXT.stineniBez };
+    return null;
+  }
+  /** Vrátí kopii opatření bez toho, co u domu nejde (rok dokončení, hotové věci). */
+  function omezitPodleDomu(op, dum) {
+    const out = {}, vyrazeno = [];
+    Object.keys(op || {}).forEach((k) => {
+      if (!OBLAST[k]) { out[k] = op[k]; return; }
+      if (duvodVypnuti(k, dum, null)) vyrazeno.push(k); else out[k] = op[k];
+    });
+    if (out.stineni && duvodVypnuti('stineni', null, out)) { delete out.stineni; vyrazeno.push('stineni'); }
+    return { opatreni: out, vyrazeno };
+  }
+  /** Fasáda, okna a střecha nebo strop: vypadá to na celkovou renovaci (stejně jako v nzuCalc). */
+  function vypadaKomplexne(op) {
+    op = op || {};
+    return pos(op.stena) > 0 && pos(op.okna) > 0 && (pos(op.strecha) > 0 || pos(op.strop) > 0);
+  }
+  /** Odhad ploch pro skladačku: odhadPloch + střecha (sklon kolem 40°, půdorys × 1,3) a žaluzie (60 % oken). */
+  function odhadDomu(podlahovaPlocha, podlazi) {
+    const e = odhadPloch(podlahovaPlocha, podlazi);
+    return Object.assign({}, e, { strecha: Math.round(e.strop * 1.3), stineni: Math.round(e.okna * 0.6) });
+  }
+  /** Řádek o domě do shrnutí, nebo ''. */
+  function popisDomu(dum) {
+    if (!dum) return '';
+    const c = [];
+    if (pos(dum.plocha) > 0) c.push(fmt(pos(dum.plocha)) + nbsp + 'm²');
+    if (pos(dum.podlazi) > 0) c.push(dum.podlazi === 1 ? 'přízemní' : 'patrový (' + dum.podlazi + ' podlaží)');
+    const r = rokInfo(dum.rok); if (r) c.push('dokončen ' + r.nazev);
+    if (TOPENI[dum.topeni]) c.push('topí ' + TOPENI[dum.topeni]);
+    const h = (dum.hotovo || []).map((k) => HOTOVO[k]).filter(Boolean);
+    c.push('hotové: ' + (h.length ? h.join(', ') : 'nic'));
+    return ('Dům: ' + c.join(', ')).replace(/\u00a0/g, ' ');
+  }
 
   /* --- Pomocné --- */
   const num = (v) => { const n = typeof v === 'string' ? Number(v.replace(/\s/g, '').replace(',', '.')) : Number(v); return Number.isFinite(n) ? n : 0; };
@@ -249,6 +333,7 @@
       r.push('Rozsah: rychlý výpočet podle částky');
     } else {
       r.push('Rozsah: ' + (out.komplexni ? 'celková renovace' : 'dílčí oprava'));
+      if (input.dum) r.push(popisDomu(input.dum));
       if (out.polozky.length) r.push('Opatření: ' + out.polozky.map((p) => p.kratce).join(', '));
     }
     r.push('Strop úvěru: ' + kc(out.uver) + (out.podMinimem ? ' (pod minimem programu)' : ''));
@@ -306,5 +391,8 @@
     return { html: out, missing: [...missing] };
   }
 
-  return { NZU, TEXT, ZDROJ_NAZEV, anuita, maxDobaPro, odhadPloch, nzuCalc, unesu, shrnuti, staticValues, applyStatic, fmt, kc, pct };
+  return {
+    NZU, TEXT, ZDROJ_NAZEV, anuita, maxDobaPro, odhadPloch, nzuCalc, unesu, shrnuti, staticValues, applyStatic, fmt, kc, pct,
+    ROKY, TOPENI, HOTOVO, HOTOVO_VYLUCUJE, OBLAST, PRESETY, povolenoPodleRoku, duvodVypnuti, omezitPodleDomu, vypadaKomplexne, odhadDomu, popisDomu,
+  };
 });
