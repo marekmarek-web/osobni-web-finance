@@ -87,4 +87,7 @@ for (const file of readdirSync(join(REPO_ROOT, 'api'))) {
   copyFile(join(REPO_ROOT, 'api', file), join(legacyApiDir, file));
 }
 
+// Výpočetní jádro NZÚ pro e-mail s PDF (stejný soubor jako v prohlížeči)
+copyFile(join(REPO_ROOT, 'assets', 'js', 'nzu-calc.js'), join(legacyApiDir, 'nzu-calc.js'));
+
 console.log('sync-public-assets: OK →', relative(REPO_ROOT, PUBLIC_DIR));

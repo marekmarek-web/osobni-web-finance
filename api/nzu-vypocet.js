@@ -28,7 +28,7 @@ function sestav(d) {
     : '';
   const odstavce = [
     'Dobrý den,',
-    'tady je váš výpočet z kalkulačky:',
+    'tady je váš výpočet z kalkulačky. V příloze najdete totéž jako přehled na dvě strany i s tím, co udělat dál:',
     null,
     dofin,
     `Srovnání počítá s běžným úvěrem za ${sazba} % ročně. Je to orientační výpočet: přesný strop určí odborník podle skutečných rozměrů domu a úvěr schvaluje stavební spořitelna podle vašich příjmů.`,
@@ -52,16 +52,65 @@ function sestav(d) {
   return { subject: `Váš výpočet: ${kc(splatka)} měsíčně`, text, html };
 }
 
+let CALC = null;
+function calc() {
+  if (CALC) return CALC;
+  CALC = require('./nzu-calc.js'); // při sestavení ho sem kopíruje scripts/sync-public-assets.mjs z assets/js/
+  return CALC;
+}
+const ROKY = ['do1945', '1946-1979', '1980-2012', '2013-2022'];
+const TOPENI = ['uhli', 'plyn', 'elektrina', 'drevo', 'tc'];
+const HOTOVO = ['okna', 'stena', 'strecha', 'strop', 'zemina', 'fve', 'zdroj', 'vzt'];
+
+/* Z požadavku se berou jen čísla a hodnoty z pevných výčtů; všechno ostatní se zahodí. */
 function over(body) {
   const email = String(body.email || '').trim();
   if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/.test(email) || email.length > 120) return null;
   if (body.web) return null; // past na roboty
-  const uver = num(body.uver, 100000, 2000000), doba = num(body.doba, 3, 15), sazba = num(body.sazba, 1, 15);
-  if (uver === null || doba === null || sazba === null) return null;
-  if (uver <= 500000 && doba > 10) return null;
-  const dofin = num(body.dofin, 0, 20000000) || 0;
-  const opatreni = String(body.opatreni || '').replace(/[^0-9A-Za-zÀ-ž ,.+–²·()-]/g, '').slice(0, 300).trim();
-  return { email, uver: Math.floor(uver), doba: Math.round(doba), sazba, dofin: Math.floor(dofin), opatreni };
+  const C = calc();
+  const v = body.vstup && typeof body.vstup === 'object' ? body.vstup : null;
+  const sazba = num(v ? v.sazbaRef : body.sazba, 1, 15);
+  if (sazba === null) return null;
+  let vstup;
+  if (v && v.opatreni && typeof v.opatreni === 'object') {
+    const o = v.opatreni, op = {};
+    ['stena', 'strecha', 'strop', 'okna', 'zemina', 'stineni', 'zelenaStrecha'].forEach((k) => { const n = num(o[k], 0, 3000); if (n) op[k] = n; });
+    ['voda', 'vzt', 'odpadniVoda', 'destovka', 'sedaVoda'].forEach((k) => { if (o[k] === true) op[k] = true; });
+    if (typeof o.zdroj === 'string' && (o.zdroj === 'plyn' || C.NZU.zdroj[o.zdroj] != null)) op.zdroj = o.zdroj;
+    if (o.fve && typeof o.fve === 'object') { const kwp = num(o.fve.kwp, 0, 50), kwh = num(o.fve.kwh, 0, 100); if (kwp) op.fve = { kwp, kwh: kwh || 0 }; }
+    vstup = { rezim: 'dum', komplexni: v.komplexni === true, opatreni: op, sazbaRef: sazba };
+    const cena = num(v.cenaRealizace, 1, 50000000); if (cena) vstup.cenaRealizace = cena;
+  } else {
+    const castka = num(v ? v.castka : body.uver, 100000, 2000000);
+    if (castka === null) return null;
+    vstup = { rezim: 'rychle', castka, sazbaRef: sazba };
+  }
+  const doba = num(v ? v.doba : body.doba, 3, 15); if (doba) vstup.doba = Math.round(doba);
+  const out = C.nzuCalc(vstup);
+  if (!out || !(out.uver >= 100000) || out.podMinimem) return null;
+  const dm = body.dum && typeof body.dum === 'object' ? body.dum : null;
+  let dum = null;
+  if (dm) {
+    const plocha = num(dm.plocha, 30, 600);
+    dum = {
+      plocha: plocha ? Math.round(plocha) : null, podlazi: Number(dm.podlazi) === 1 ? 1 : 2,
+      rok: ROKY.indexOf(dm.rok) >= 0 ? dm.rok : null, topeni: TOPENI.indexOf(dm.topeni) >= 0 ? dm.topeni : null,
+      hotovo: Array.isArray(dm.hotovo) ? dm.hotovo.filter((x) => HOTOVO.indexOf(x) >= 0).slice(0, 8) : [],
+    };
+  }
+  const opatreni = (out.polozky || []).filter((p) => p.strop > 0).map((p) => p.kratce || p.nazev).join(', ').replace(/ /g, ' ');
+  return { email, uver: out.uver, doba: out.doba, sazba, dofin: out.dofinancovani || 0, opatreni, out, dum };
+}
+
+async function pdf(d) {
+  const { PDFDocument, rgb } = require('pdf-lib');
+  const fontkit = require('@pdf-lib/fontkit');
+  const { nzuPdf } = require('./nzu-pdf.js');
+  const fonts = require('./nzu-fonts.js');
+  const dnes = new Date();
+  const datum = new Intl.DateTimeFormat('cs-CZ', { timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric', year: 'numeric' }).format(dnes);
+  const bytes = await nzuPdf({ PDFDocument, rgb, fontkit, fonts, data: Object.assign({}, d.out, { datum, dum: d.dum }) });
+  return Buffer.from(bytes).toString('base64');
 }
 
 async function handler(req, res) {
@@ -81,11 +130,13 @@ async function handler(req, res) {
   const d = over(body || {});
   if (!d) return res.status(400).json({ error: 'Neplatná data.' });
   const m = sestav(d);
+  let prilohy;
+  try { prilohy = [{ filename: 'plan-opravy-domu.pdf', content: await pdf(d) }]; } catch (e) { console.error('PDF', e); }
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-      body: JSON.stringify({ from: `Marek Marek <${from.replace(/^.*<|>.*$/g, '')}>`, to: [d.email], reply_to: reply || undefined, subject: m.subject, text: m.text, html: m.html }),
+      body: JSON.stringify({ from: `Marek Marek <${from.replace(/^.*<|>.*$/g, '')}>`, to: [d.email], reply_to: reply || undefined, subject: m.subject, text: m.text, html: m.html, attachments: prilohy }),
     });
     if (!r.ok) { console.error('Resend', r.status, await r.text()); return res.status(502).json({ error: 'E-mail se nepodařilo odeslat.' }); }
     return res.status(200).json({ ok: true });
@@ -94,3 +145,4 @@ async function handler(req, res) {
 module.exports = handler;
 module.exports.sestav = sestav;
 module.exports.over = over;
+module.exports.pdf = pdf;
