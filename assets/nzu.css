@@ -1,5 +1,8 @@
 /* Nová zelená úsporám: pilíř, kalkulačka a stránka o babičce. Jen tokeny ze site.css.
-   --pine = to, co platí stát; --clay = to, co byste platili vy. */
+   --pine = to, co platí stát; --clay = to, co byste platili vy.
+   Paleta této stránky: bílá (podklad), šalvěj (hlavní barva, dřív žlutá --gold), meruňka (třetí, jemný nádech). */
+:root{--gold:#B9C7AA;--gold-soft:#E3EAD9;--gold-mark:#4F6142;--apricot:#F2C9A0;--apricot-soft:#FBE9DA}
+.kicker::before,.pill i{background:var(--apricot)!important}
 .nzu-nojs{display:none}
 html.no-js .nzu-nojs{display:block}
 html.no-js .nzu-js{display:none!important}
@@ -247,7 +250,7 @@ html.no-js .nzu-house-card,html.no-js .nzu-dot{display:none}
 .ob-svg .hp .f{fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;transition:fill .25s,stroke .25s}
 .ob-svg .hp .hit{fill:none;stroke:transparent;stroke-width:14px;pointer-events:stroke}
 .ob-svg .hp .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
-.ob-svg .hp.hov .f{fill:var(--gold-soft)}
+.ob-svg .hp.hov .f{fill:var(--apricot-soft)}
 .ob-svg .hp.on .f{fill:var(--gold)}
 .ob-svg .hp.done .f{fill:url(#ob-done);stroke:var(--pine)}
 .ob-svg .hp.done{cursor:default}
@@ -261,7 +264,7 @@ html.no-js .nzu-house-card,html.no-js .nzu-dot{display:none}
 .ob-lb i{position:relative;display:block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .ob-lb i::before,.ob-lb i::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
 .ob-lb i::after{transform:translate(-50%,-50%) rotate(90deg)}
-.ob-lb:hover,.ob-lb.hov{transform:translate(-50%,-50%) scale(1.06);background:var(--gold-soft)}
+.ob-lb:hover,.ob-lb.hov{transform:translate(-50%,-50%) scale(1.06);background:var(--apricot-soft)}
 .ob-lb[aria-pressed=true]{background:var(--ink);color:#fff}
 .ob-lb[aria-pressed=true] i{background:var(--gold);box-shadow:none}
 .ob-lb[aria-pressed=true] i::before{width:7px;height:4px;background:none;border:solid var(--ink);border-width:0 0 1.8px 1.8px;transform:translate(-50%,-70%) rotate(-45deg)}
@@ -272,7 +275,7 @@ html.no-js .nzu-house-card,html.no-js .nzu-dot{display:none}
 .ob-lb.done i::after{display:none}
 .ob-lb:disabled:not(.done){opacity:.45;cursor:not-allowed;text-decoration:line-through}
 .ob-pops{position:absolute;inset:0}
-.ob-pop{position:absolute;padding:5px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font:700 13px/1 var(--body);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none;box-shadow:0 6px 18px -8px rgba(22,24,29,.5);animation:ob-pop 1.25s var(--ease) forwards}
+.ob-pop{position:absolute;padding:5px 10px;border-radius:999px;background:var(--apricot);color:var(--ink);font:700 13px/1 var(--body);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none;box-shadow:0 6px 18px -8px rgba(22,24,29,.5);animation:ob-pop 1.25s var(--ease) forwards}
 .ob-pop.minus{background:var(--ink);color:#fff}
 @keyframes ob-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}18%{opacity:1;transform:translate(-50%,-150%) scale(1.06)}30%{transform:translate(-50%,-150%) scale(1)}78%{opacity:1;transform:translate(-50%,-190%)}100%{opacity:0;transform:translate(-50%,-230%)}}
 .ob-hint{min-height:20px;margin-top:-2px;font-size:13px;color:var(--mute);text-align:center}
@@ -307,7 +310,7 @@ html.no-js .nzu-house-card,html.no-js .nzu-dot{display:none}
 .ob-grp .ob-why{margin:-2px 0 8px}
 .ob-grp ul{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .ob-m{border-radius:var(--r-m);background:var(--sand);transition:background .2s,box-shadow .2s}
-.ob-m.on{background:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.ob-m.on{background:#fff;box-shadow:inset 0 0 0 2px var(--gold-mark)}
 .ob-mb{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px 8px 12px;border:0;border-radius:var(--r-m);background:none;text-align:left;cursor:pointer}
 .ob-mb:disabled{cursor:not-allowed}
 .ob-tick{position:relative;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(22,24,29,.35);transition:background .2s,box-shadow .2s}
@@ -335,7 +338,7 @@ html.no-js .nzu-house-card,html.no-js .nzu-dot{display:none}
 .ob-stp .f output{font-size:15.5px}
 .ob-pm{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-bottom:-6px;border:0;border-radius:50%;background:var(--sand);font:500 22px/1 var(--body);cursor:pointer;transition:background .2s}
 .ob-pm:hover{background:var(--sand-2)}
-.ob-new{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:16px;padding:18px 20px;border-radius:var(--r-l);background:var(--gold-soft)}
+.ob-new{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:16px;padding:18px 20px;border-radius:var(--r-l);background:var(--apricot-soft)}
 .ob-new p{max-width:46em;font-size:15px;line-height:1.45}
 .ob-nic .ob-build{opacity:.55}
 
@@ -343,7 +346,7 @@ html.no-js .nzu-house-card,html.no-js .nzu-dot{display:none}
 .ob-tiles{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 .ob-pay{grid-row:span 2;justify-content:center}
 .ob-pay>b{font-size:clamp(40px,4vw,62px)}
-.ob-day{display:inline-block;align-self:flex-start;margin-top:2px;padding:4px 10px;border-radius:999px;background:rgba(246,185,26,.16);color:var(--gold);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.ob-day{display:inline-block;align-self:flex-start;margin-top:2px;padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold-mark);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .ob-pay small{color:#B9BBC2}
 .ob-pay .f{margin-top:12px}
 .ob-pay .f>label{color:#B9BBC2}.ob-pay .f output{color:#fff}
