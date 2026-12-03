@@ -1,7 +1,7 @@
 /* Nová zelená úsporám: pilíř, kalkulačka a stránka o babičce. Jen tokeny ze site.css.
    --pine = to, co platí stát; --clay = to, co byste platili vy.
    Paleta této stránky: bílá (podklad), šalvěj (hlavní barva, dřív žlutá --gold), meruňka (třetí, jemný nádech). */
-:root{--gold:#B9C7AA;--gold-soft:#E3EAD9;--gold-mark:#4F6142;--apricot:#F2C9A0;--apricot-soft:#FBE9DA}
+:root{--gold:#8DB47A;--gold-soft:#D9EBCB;--gold-mark:#3A5E26;--apricot:#F6AE72;--apricot-soft:#FDE0C4}
 .kicker::before,.pill i{background:var(--apricot)!important}
 .nzu-nojs{display:none}
 html.no-js .nzu-nojs{display:block}
