@@ -39,8 +39,9 @@
     $$('.rise').forEach((el) => io.observe(el));
   } else $$('.rise').forEach((el) => el.classList.add('in'));
 
-  /* --- Formuláře: validace a odeslání Markovi e-mailem přes FormSubmit (stejná cesta jako dnešní ostrý web).
-     Mimo doménu marek-marek.cz (návrh, localhost) se nic neodesílá, jen se ukáže potvrzení. --- */
+  /* --- Formuláře: validace a odeslání poptávky do CRM Aidvisora (web-leads), odkud jde e-mail Markovi.
+     Souhrn výpočtu se přikládá jen při zaškrtnutí „připojit“. Mimo doménu marek-marek.cz (návrh, localhost)
+     se nic neodesílá, jen se ukáže potvrzení. --- */
   const LIVE = /(^|\.)marek-marek\.cz$/.test(location.hostname);
   const sendLead = (form) => {
     const d = {};

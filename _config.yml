@@ -1,0 +1,23 @@
+# GitHub Pages (Jekyll): soubory a složky, které NEMAJÍ být veřejně na webu.
+# Zůstávají v repozitáři, jen se nepublikují na www.marek-marek.cz.
+exclude:
+  - archiv/
+  - pracovni-materialy/
+  - docs/
+  - next-app/
+  - scripts/
+  - node_modules/
+  - "*.md"
+  - "*.sql"
+  - .env.example
+  - package.json
+  - package-lock.json
+  - vercel.json
+  - DSC07148.jpg
+  - EFPA_logo_paticka.png
+  - Penta.png
+  - algoimperial.png
+  - eucs.webp
+  - fidelity.png
+  - ishares.png
+  - marekuvodni.png.png
