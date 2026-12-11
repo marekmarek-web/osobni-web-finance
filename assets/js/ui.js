@@ -539,17 +539,26 @@
     go(0);
   });
 
-  /* --- Průvodce: finanční analýza, QuickScan, nástroj poradce --- */
+  /* --- Průvodce v krocích (data-wizard): kroky, živé součty, uložení jen na pokyn.
+     Výpočty a vykreslení dodá stránka: window.MM_WIZ[jméno] = { live(root, nástroje), defaults? }.
+     Během návštěvy si údaje pamatuje jen otevřená záložka (sessionStorage), trvale je uloží až tlačítko
+     „Uložit v tomto prohlížeči“, a to na 90 dní. Nic z toho neodchází na server. --- */
   $$('[data-wizard]').forEach((root) => {
-    const key = 'mm-wz-' + root.dataset.wizard;
+    const name = root.dataset.wizard, key = 'mm-wz-' + name, skey = key + '-tab', KEEP = 90 * 864e5;
     const panels = $$('[data-wstep]', root), btns = $$('.wz-steps button', root);
     let at = 0;
+    const ext = () => (window.MM_WIZ || {})[name];
     const money = (n) => { const e = root.querySelector(`[name="${n}"]`); return e ? +String(e.value).replace(/\s/g, '').replace(',', '.') || 0 : 0; };
-    const sum = (arr) => arr.reduce((a, n) => a + money(n), 0);
+    const set = (k, v) => $$(`[data-w="${k}"]`, root).forEach((x) => (x.textContent = v));
+    const tab = {
+      get() { try { return JSON.parse(sessionStorage.getItem(skey) || 'null'); } catch (e) { return null; } },
+      set(o) { try { sessionStorage.setItem(skey, JSON.stringify(o)); } catch (e) {} },
+      del() { try { sessionStorage.removeItem(skey); } catch (e) {} },
+    };
     const live = () => {
-      const f = root.dataset.wizard === 'quickscan';
-      const set = (k, v) => $$(`[data-w="${k}"]`, root).forEach((x) => (x.textContent = v));
-      if (f) {
+      const x = ext();
+      if (x && x.live) { x.live(root, { money, set, at, show }); return; }
+      if (name === 'quickscan') {
         const cnt = money('zam'), mz = money('mzda'), res = money('rezerva'), spl = money('splatka'), zisk = money('zisk'), prisp = money('prisp'), kol = money('kolika');
         const pay = cnt * mz;
         set('fond', kc(pay)); set('tr', kc(money('trzby'))); set('zisk', kc(zisk));
@@ -557,30 +566,59 @@
         set('runway', burn > 0 ? (res / burn).toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) + ' měsíce' : '—');
         const yr = prisp * kol * 12; set('rocne', kc(yr)); set('uspora', kc(yr * 0.338));
         const risks = $$('[data-risk]:checked', root).length; set('gap', (6 - risks) + ' z 6');
-      } else {
-        const inc = sum(['prijem', 'prijemPartner', 'prijemOst']), exp = sum(['bydleni', 'energie', 'jidlo', 'doprava', 'deti', 'pojistky', 'vydajOst']);
-        const akt = sum(['hotovost', 'nemovitosti', 'investice', 'penzijni', 'ostatniAkt']), pas = sum(['hypoteka', 'uvery', 'ostatniPas']);
-        set('inc', kc(inc)); set('exp', kc(exp)); set('bal', kc(inc - exp)); set('akt', kc(akt)); set('pas', kc(pas)); set('jm', kc(akt - pas));
-        const mes = money('rezervaMes') || 6; set('rezCil', kc(exp * mes)); set('rezChybi', kc(Math.max(0, exp * mes - money('hotovost'))));
-        const cil = money('cilRenta'), hor = money('cilHorizont') || 1, rate = +(root.querySelector('[name="cilStrategie"]') || { value: 7 }).value / 100 / 12;
-        const cap = cil > 0 ? (cil * 12) / 0.06 : 0; const pm = cap > 0 ? (cap * rate) / (Math.pow(1 + rate, hor * 12) - 1) : 0;
-        set('cilCap', kc(cap)); set('cilMes', kc(pm));
-        const name = (root.querySelector('[name="jmeno"]') || {}).value; set('jm-kl', name ? ': ' + name : '');
       }
     };
-    const show = (i) => { at = Math.max(0, Math.min(panels.length - 1, i)); panels.forEach((p, j) => (p.hidden = j !== at)); btns.forEach((b, j) => { b.classList.toggle('done', j < at); j === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }); live();  const cur = btns[at]; if (cur && cur.parentElement.scrollWidth > cur.parentElement.clientWidth) cur.parentElement.scrollLeft = cur.offsetLeft - cur.parentElement.offsetLeft - 16; };
-    btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
-    $$('[data-next]', root).forEach((b) => b.addEventListener('click', () => { show(at + 1); root.scrollIntoView({ block: 'start' }); }));
-    $$('[data-prev]', root).forEach((b) => b.addEventListener('click', () => { show(at - 1); root.scrollIntoView({ block: 'start' }); }));
-    $$('input,select', root).forEach((i) => { i.addEventListener('input', live); i.addEventListener('change', live); });
+    function show(i, focus) {
+      at = Math.max(0, Math.min(panels.length - 1, i));
+      panels.forEach((p, j) => (p.hidden = j !== at));
+      btns.forEach((b, j) => { b.classList.toggle('done', j < at); j === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+      live();
+      const cur = btns[at]; if (cur && cur.parentElement.scrollWidth > cur.parentElement.clientWidth) cur.parentElement.scrollLeft = cur.offsetLeft - cur.parentElement.offsetLeft - 16;
+      if (focus) {
+        // Na mobilu je panel s kroky nad obsahem: posunu rovnou na obsah kroku (pod lepicí hlavičku řeší scroll-padding).
+        const box = $('.wz-main', root) || root, top = box.getBoundingClientRect().top;
+        if (top < 70 || top > innerHeight * 0.5) box.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        const h = $('h2', panels[at]); if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      }
+    }
+    const data = () => { const o = {}; $$('input,select', root).forEach((i) => { if (!i.name) return; if (i.type === 'radio') { if (i.checked) o[i.name] = i.value; } else o[i.name] = i.type === 'checkbox' ? i.checked : i.value; }); return o; };
+    const fill = (o) => $$('input,select', root).forEach((i) => { if (o && i.name in o) { if (i.type === 'radio') i.checked = o[i.name] === i.value; else if (i.type === 'checkbox') i.checked = !!o[i.name]; else i.value = o[i.name]; } });
+    const remember = () => tab.set(data());
+    btns.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-next],[data-prev],[data-goto]'); if (!b || !root.contains(b)) return;
+      if (b.hasAttribute('data-next')) show(at + 1, true);
+      else if (b.hasAttribute('data-prev')) show(at - 1, true);
+      else show(+b.dataset.goto, true);
+    });
+    root.addEventListener('input', () => { live(); remember(); });
+    root.addEventListener('change', () => { live(); remember(); });
     const note = $('[data-wnote]', root);
-    const say = (t) => { if (note) { note.textContent = t; } };
-    const data = () => { const o = {}; $$('input,select', root).forEach((i) => { if (i.name) o[i.name] = i.type === 'checkbox' ? i.checked : i.value; }); return o; };
-    const fill = (o) => $$('input,select', root).forEach((i) => { if (i.name in o) { if (i.type === 'checkbox') i.checked = o[i.name]; else i.value = o[i.name]; } });
-    const act = (n, f) => { const b = $(`[data-act="${n}"]`, root); if (b) b.addEventListener('click', f); };
-    act('save', () => { store.set(key, JSON.stringify(data())); say('Uloženo v tomto prohlížeči.'); });
-    act('load', () => { const v = store.get(key); if (v) { fill(JSON.parse(v)); live(); say('Načteno z tohoto prohlížeče.'); } else say('Zatím tu nic uloženého není.'); });
-    act('new', () => { $$('input,select', root).forEach((i) => { if (i.type === 'checkbox') i.checked = false; else i.value = i.defaultValue; }); store.del(key); show(0); say('Začínáme znovu.'); });
+    const say = (t) => { if (note) note.textContent = t; };
+    const act = (n, f) => $$(`[data-act="${n}"]`, root).forEach((b) => b.addEventListener('click', f));
+    const saved = () => {
+      const raw = store.get(key); if (!raw) return null;
+      let o; try { o = JSON.parse(raw); } catch (e) { store.del(key); return null; }
+      if (!o || !o.t || !o.d) { store.del(key); return null; }
+      if (Date.now() - o.t > KEEP) { store.del(key); return 'old'; }
+      return o;
+    };
+    act('save', () => { store.set(key, JSON.stringify({ t: Date.now(), d: data() })); say('Uloženo v tomto prohlížeči na 90 dní (' + new Date().toLocaleDateString('cs-CZ') + '). Nikam se neodeslalo.'); });
+    act('load', () => {
+      const o = saved();
+      if (o === 'old') say('Uložené údaje byly starší než 90 dní, proto jsem je smazal.');
+      else if (o) { fill(o.d); remember(); live(); say('Načteno z tohoto prohlížeče (uloženo ' + new Date(o.t).toLocaleDateString('cs-CZ') + ').'); }
+      else say('V tomto prohlížeči zatím nic uloženého není.');
+    });
+    act('new', (e) => {
+      // S data-confirm chce mazání druhé kliknutí do 4 s (text tlačítka se na tu dobu změní).
+      const b = e.currentTarget;
+      if (b.dataset.confirm && !b._armed) { b._txt = b.textContent; b.textContent = b.dataset.confirm; b._armed = setTimeout(() => { b.textContent = b._txt; b._armed = 0; }, 4000); return; }
+      if (b._armed) { clearTimeout(b._armed); b._armed = 0; b.textContent = b._txt; }
+      $$('input,select', root).forEach((i) => { if (i.type === 'checkbox' || i.type === 'radio') i.checked = i.defaultChecked; else if (i.tagName === 'SELECT') i.selectedIndex = Math.max(0, [...i.options].findIndex((o) => o.defaultSelected)); else i.value = i.defaultValue; });
+      store.del(key); tab.del(); show(0, true); say('Údaje jsou smazané z této záložky i z prohlížeče.');
+    });
+    fill(tab.get());
     show(0);
   });
 

@@ -7,6 +7,12 @@ exclude:
   - next-app/
   - scripts/
   - node_modules/
+  # Podklady pro Vercel / Next a staré šablony: veřejné stránky je nenačítají
+  - calculations/
+  - partials/
+  - js/
+  - images/
+  - config.js
   - "*.md"
   - "*.sql"
   - .env.example
