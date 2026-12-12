@@ -26,7 +26,7 @@
   // Věk odchodu podle tabulky v zákoně pro ročníky 1966+: 65 let a měsíc za každý ročník po 1965, nejvýš 67 let.
   const retMonths = (by, law) => (law === 'cap' ? 780 : 780 + Math.min(24, Math.max(0, by - 1965)));
   const ageTxt = (m) => { const y = Math.floor(m / 12), mo = m % 12; return y + ' let' + (mo ? ' a ' + mo + (mo === 1 ? ' měsíc' : mo < 5 ? ' měsíce' : ' měsíců') : ''); };
-  const pmt = (cap, rate, years) => { if (years <= 0) return Infinity; const i = rate / 100 / 12, m = years * 12; return i === 0 ? cap / m : (cap * i) / (Math.pow(1 + i, m) - 1); };
+  const pmt = (cap, rate, years) => { if (years <= 0) return Infinity; const i = window.MM_FIN ? window.MM_FIN.monthlyRate(rate) : Math.pow(1 + rate / 100, 1 / 12) - 1, m = years * 12; return i === 0 ? cap / m : (cap * i) / (Math.pow(1 + i, m) - 1); };
 
   /* --- Stav: zůstane ve prohlížeči, nikdy v adrese --- */
   const KEY = 'mm-duchod-v2';

@@ -13,3 +13,6 @@ next-app/legacy-api/*
 # Druhý projekt – vlastní repo na GitHubu
 marek-pribramsky/
 premium-brokers/
+
+# macOS
+.DS_Store
