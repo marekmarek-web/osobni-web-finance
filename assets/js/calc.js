@@ -65,9 +65,11 @@
 
   function invest({ initial, monthly, years, rate }) {
     let bal = initial, inv = initial;
+    // Roční výnos → měsíční geometricky (MM_FIN.monthlyRate); r / 12 by roční výnos nadsadil.
+    const mr = window.MM_FIN ? window.MM_FIN.monthlyRate(rate) : Math.pow(1 + rate / 100, 1 / 12) - 1;
     const rows = [{ year: 0, invested: initial, balance: initial }];
     for (let i = 1; i <= years; i++) {
-      for (let m = 0; m < 12; m++) { bal += bal * (rate / 100 / 12) + monthly; inv += monthly; }
+      for (let m = 0; m < 12; m++) { bal += bal * mr + monthly; inv += monthly; }
       rows.push({ year: i, invested: Math.round(inv), balance: Math.round(bal) });
     }
     return { rows, balance: Math.round(bal), invested: Math.round(inv), gain: Math.round(bal - inv), gainPct: inv > 0 ? ((bal - inv) / inv) * 100 : 0 };
