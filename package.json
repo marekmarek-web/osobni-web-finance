@@ -6,7 +6,9 @@
     "vercel-build": "node scripts/vercel-build.mjs",
     "sync-public": "node scripts/sync-public-assets.mjs",
     "build:next": "node scripts/vercel-build.mjs",
-    "test:nzu": "node --test scripts/nzu/nzu-calc.test.js"
+    "test:nzu": "node --test scripts/nzu/nzu-calc.test.js",
+    "test:fin": "node --test scripts/fin/fin-core.test.js",
+    "check:site": "node scripts/check-public-site.mjs _site"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

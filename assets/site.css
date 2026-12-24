@@ -539,3 +539,29 @@ html.no-js .rise{opacity:1;transform:none}
 /* Užší desktop: pět položek menu se musí vejít vedle telefonu a tlačítka. */
 @media (min-width:1021px) and (max-width:1240px){.links{font-size:14px;gap:0}.links>a,.links>.dd>button{padding:0 9px}.nav .tel{display:none}}
 @media (min-width:1021px) and (max-width:1400px){.dd-menu{left:auto;right:0;transform-origin:top right}}
+
+/* Průvodce v krocích (.wz): výsledky přímo v kroku, skrytý hlásič pro čtečky a tisk všech kroků najednou. Používá /fa/. */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.print-only{display:none}
+.wz-side .wz-title{font-size:20px;padding:4px 8px 0}
+.wz-main .pv-res{margin-top:22px;padding:0;background:none}
+.wz-main .hint{background:var(--sand)}
+.wz-fields.fa-goals{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fa-tw{overflow-x:auto;margin-top:16px;font-size:14px}
+.fa-tw th,.fa-tw td{padding-right:8px}.fa-tw th:last-child,.fa-tw td:last-child{padding-right:0}
+.fa-tw th{white-space:normal;vertical-align:bottom}.fa-tw td:first-child{white-space:normal;min-width:6.5em}
+.fa-tw small{display:block;margin-top:2px;font-size:12px;line-height:1.3;font-weight:400;color:var(--mute)}
+.fa-h3{margin-top:28px;font-size:20px}
+.fa-list{display:grid;gap:8px;margin:12px 0 0;padding-left:1.2em;color:var(--ink-2)}
+.fa-acts{margin-top:26px}
+.fa .pv-note:empty,.fa .reslist:empty,.fa .fa-tw:empty,.fa .fa-list:empty{display:none}
+/* Kroky /fa/ mají velmi různou výšku: skrytý krok nezabírá místo (průvodce při přepnutí posune na začátek). */
+.wz.fa .wz-main>[data-wstep][hidden]{display:none!important}
+@media(max-width:640px){.wz-fields.fa-goals{grid-template-columns:1fr}}
+@media print{
+  .print-only{display:block;margin:0 0 18px;font-size:12.5px;line-height:1.5}.print-only h2{font-size:22px}
+  .wz{display:block}.wz-side,.wz-nav,.fa-acts,.end{display:none!important}
+  .wz-main{display:block;padding:0;box-shadow:none}
+  .wz-main>[data-wstep],.wz-main>[data-wstep][hidden],.wz.fa .wz-main>[data-wstep][hidden]{display:block!important;visibility:visible!important;margin-bottom:28px;break-inside:auto}
+  details.tbl .tw{max-height:none} html,body{background:#fff!important} .fa-acts+.fine{display:none}
+}
