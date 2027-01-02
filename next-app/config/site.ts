@@ -65,11 +65,6 @@ export const socialLinks = [
     icon: "instagram" as const,
   },
   {
-    label: "Facebook",
-    href: "https://www.facebook.com/SMMarkx",
-    icon: "facebook" as const,
-  },
-  {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/marek-marek-489394226/",
     icon: "linkedin" as const,

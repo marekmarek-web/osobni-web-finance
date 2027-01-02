@@ -3,7 +3,6 @@ import { NavLink } from "./NavLink";
 
 const SOCIAL_ICON_CLASS: Record<(typeof socialLinks)[number]["icon"], string> = {
   instagram: "fab fa-instagram",
-  facebook: "fab fa-facebook",
   linkedin: "fab fa-linkedin",
   whatsapp: "fab fa-whatsapp",
 };

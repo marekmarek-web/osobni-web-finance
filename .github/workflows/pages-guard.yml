@@ -1,0 +1,34 @@
+name: Kontrola veřejného webu
+
+# Sestaví web stejně jako GitHub Pages (Jekyll + github-pages) a ověří,
+# že se nepublikují pracovní soubory a že výpočty webu sedí.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pages-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sestavit web jako GitHub Pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ověřit, co je veřejně
+        run: node scripts/check-public-site.mjs _site
+
+      - name: Testy výpočtů
+        run: node --test scripts/fin/fin-core.test.js scripts/nzu/nzu-calc.test.js
